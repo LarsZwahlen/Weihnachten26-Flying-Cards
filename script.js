@@ -35,169 +35,172 @@
       id: 1,
       title: 'Red Water',
       artist: 'Type O Negative',
-      designer: 'Platzhaltername 1',
-      image: 'assets/img/sujet-1.jpg'
+      frontImage: 'assets/img/01-red-water-front.jpg',
+      backImage: 'assets/img/01-red-water-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 2,
       title: "It's Beginning to Look Like Christmas",
       artist: 'Michael Bublé',
-      designer: 'Platzhaltername 2',
-      image: 'assets/img/sujet-2.jpg'
+      frontImage: 'assets/img/02-its-beginning-to-look-like-christmas-front.jpg',
+      backImage: 'assets/img/02-its-beginning-to-look-like-christmas-back.jpg' // Noch nicht vorhanden 
     },
     {
       id: 3,
       title: 'Merry Christmas',
       artist: 'Ed Sheeran, Elton John',
-      designer: 'Platzhaltername 3',
-      image: 'assets/img/sujet-3.jpg'
+      frontImage: 'assets/img/03-merry-christmas-front.jpg',
+      backImage: 'assets/img/03-merry-christmas-back.jpg' // Noch nicht vorhanden
+      
     },
     {
       id: 4,
       title: 'Driving Home for Christmas',
       artist: 'Chris Rea',
-      designer: 'Platzhaltername 4',
-      image: 'assets/img/sujet-4.jpg'
+      frontImage: 'assets/img/04-driving-home-for-christmas-front.jpg',
+      backImage: 'assets/img/04-driving-home-for-christmas-back.jpg'  // Noch nicht vorhanden
+
     },
     {
       id: 5,
       title: 'Wonderful Christmastime',
       artist: 'Paul McCartney',
-      designer: 'Platzhaltername 5',
-      image: 'assets/img/sujet-5.jpg'
+      frontImage: 'assets/img/05-wonderful-christmastime-front.jpg',
+      backImage: 'assets/img/05-wonderful-christmastime-back.jpg',// Noch nicht vorhanden
+
     },
     {
       id: 6,
       title: "Don't Shoot Me Santa",
       artist: 'The Killers',
-      designer: 'Platzhaltername 6',
-      image: 'assets/img/sujet-6.jpg'
+      frontImage: 'assets/img/06-dont-shoot-me-santa-front.jpg',
+      backImage: 'assets/img/06-dont-shoot-me-santa-back.jpg'// Noch nicht vorhanden
     },
     {
       id: 7,
       title: 'Santa Tell Me',
       artist: 'Ariana Grande',
-      designer: 'Platzhaltername 7',
-      image: 'assets/img/sujet-7.jpg'
+      frontImage: 'assets/img/07-santa-tell-me-front.jpg',
+      backImage: 'assets/img/07-santa-tell-me-back.jpg'// Noch nicht vorhanden
     },
     {
       id: 8,
       title: 'Merry Christmas Everyone',
       artist: 'Shaking Stevens',
-      designer: 'Platzhaltername 8',
-      image: 'assets/img/sujet-8.jpg'
+      frontImage: 'assets/img/08-merry-christmas-everyone-front.jpg',
+      backImage: 'assets/img/08-merry-christmas-everyone-back.jpg'// Noch nicht vorhanden
     },
     {
       id: 9,
-      title: 'Hoe, Hoe, Hoe',
-      artist: 'Olexesh',
-      designer: 'Platzhaltername 9',
-      image: 'assets/img/sujet-9.jpg'
+      title: 'Run Rudolph Run',
+      artist: 'Chuck Berry',
+      frontImage: 'assets/img/09-run-rudolph-run-front.jpg',
+      backImage:'assets/img/09-run-rudolph-run-back.jpg',// Noch nicht vorhanden
     },
     {
       id: 10,
       title: 'Love Me Like You (Christmas Mix)',
       artist: 'Little Mix',
-      designer: 'Platzhaltername 10',
-      image: 'assets/img/sujet-10.jpg'
+      frontImage:'assets/img/10-love-me-like-you-front.jpg',
+      backImage:'assets/img/10-love-me-like-you-back.jpg'// Noch nicht vorhanden
     },
     {
       id: 11,
-      title: 'Leise rieselt der Schnee',
-      artist: 'Traditionell',
-      designer: 'Platzhaltername 11',
-      image: 'assets/img/sujet-11.jpg'
+      title: 'Frosty The Snowman',
+      artist: '1950',
+      frontImage:'assets/img/11-frosty-the-snowman-front.jpg',
+      backImage:'assets/img/11-frosty-the-snowman-back.jpg'// Noch nicht vorhanden
     },
     {
       id: 12,
       title: 'Mistletoe',
       artist: 'Justin Bieber',
-      designer: 'Platzhaltername 12',
-      image: 'assets/img/sujet-12.jpg'
+      frontImage: 'assets/img/12-mistletoe-front.jpg',
+      backImage: 'assets/img/12-mistletoe-back.jpg'// Noch nicht vorhanden
     },
     {
       id: 13,
       title: 'Santa Tell Me',
       artist: 'Ariana Grande',
-      designer: 'Platzhaltername 13',
-      image: 'assets/img/sujet-13.jpg'
+      frontImage: 'assets/img/13-santa-tell-me-front.jpg', 
+      backImage:'assets/img/13-santa-tell-me-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 14,
       title: 'Snowman',
       artist: 'Sia',
-      designer: 'Platzhaltername 14',
-      image: 'assets/img/sujet-14.jpg'
+      frontImage: 'assets/img/14-snowman-front.jpg',
+      backImage: 'assets/img/14-snowman-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 15,
       title: 'Merry Christmas Everyone',
-      artist: 'Shaking Stevens',
-      designer: 'Platzhaltername 15',
-      image: 'assets/img/sujet-15.jpg'
+      artist: "Shakin' Stevens",
+      frontImage: 'assets/img/15-merry-christmas-everyone-front.jpg',
+      backImage: 'assets/img/15-merry-christmas-everyone-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 16,
       title: 'Let It Snow! Let It Snow! Let It Snow!',
       artist: 'Dean Martin',
-      designer: 'Platzhaltername 16',
-      image: 'assets/img/sujet-16.jpg'
+      frontImage: 'assets/img/16-let-it-snow-front.jpg',
+      backImage: 'assets/img/16-let-it-snow-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 17,
       title: 'Happy Xmas (War Is Over)',
       artist: 'John Lennon',
-      designer: 'Platzhaltername 17',
-      image: 'assets/img/sujet-17.jpg'
+      frontImage: 'assets/img/17-happy-xmas-front.jpg',
+      backImage:'assets/img/17-happy-xmas-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 18,
-      title: 'Underneath the Tree',
-      artist: 'Kelly Clarkson',
-      designer: 'Platzhaltername 18',
-      image: 'assets/img/sujet-18.jpg'
+      title: 'O Holy Night',
+      artist: 'Traditional',
+      frontImage: 'assets/img/18-o-holy-night-front.jpg',
+      backImage: 'assets/img/18-o-holy-night-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 19,
       title: 'All I Want for Christmas Is You',
       artist: 'Mariah Carey',
-      designer: 'Platzhaltername 19',
-      image: 'assets/img/sujet-19.jpg'
+      frontImage: 'assets/img/19-all-i-want-for-christmas-is-you-front.jpg',
+      backImage: 'assets/img/19-all-i-want-for-christmas-is-you-back.jpg', // Noch nicht vorhanden
     },
     {
       id: 20,
       title: 'Snowman',
       artist: 'Sia',
-      designer: 'Platzhaltername 20',
-      image: 'assets/img/sujet-20.jpg'
+      frontImage: 'assets/img/20-snowman-front.jpg',
+      backImage: 'assets/img/20-snowman-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 21,
       title: 'Happy Xmas (War Is Over)',
       artist: 'John Lennon',
-      designer: 'Platzhaltername 21',
-      image: 'assets/img/sujet-21.jpg'
+      frontImage: 'assets/img/21-happy-xmas-front.jpg',
+      backImage: 'assets/img/21-happy-xmas-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 22,
       title: 'Blue Christmas',
       artist: 'Elvis Presley',
-      designer: 'Platzhaltername 22',
-      image: 'assets/img/sujet-22.jpg'
+      frontImage: 'assets/img/22-blue-christmas-front.jpg',
+      backImage: 'assets/img/22-blue-christmas-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 23,
       title: 'Blue Christmas',
       artist: 'Elvis Presley',
-      designer: 'Platzhaltername 23',
-      image: 'assets/img/sujet-23.jpg'
+      frontImage: 'assets/img/23-blue-christmas-front.jpg',
+      backImage: 'assets/img/23-blue-christmas-back.jpg' // Noch nicht vorhanden
     },
     {
       id: 24,
       title: 'Frohes Fest',
       artist: 'Die Fantastischen Vier',
-      designer: 'Platzhaltername 24',
-      image: 'assets/img/sujet-24.jpg'
+      frontImage: 'assets/img/24-frohes-fest-front.jpg',
+      backImage: 'assets/img/24-frohes-fest-back.jpg' // Noch nicht vorhanden
     }
   ].map((card) => ({
     ...card,

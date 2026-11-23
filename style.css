@@ -112,11 +112,6 @@ body {
   padding: 44px 32px 24px;
 }
 
-/* Clean slot reserved for future manual insertion of top fairy lights */
-.header__lights-slot {
-  width: 100%;
-  min-height: 0;
-}
 
 .site-header__inner {
   position: relative;
@@ -566,16 +561,15 @@ button,
 .reset-button {
   appearance: none;
   background-color: transparent;
-  border: 1px solid;
+  border: 1px solid var(--color-dark-neutral);
   color: var(--color-dark-neutral);
-  border-color: var(--color-dark-neutral);
   font-family: var(--font-sans);
-  font-size: var(--fs-songlist-desktop-btn);
+  font-size: 16px;
   font-weight: 700;
   padding: 10px 15px;
   border-radius: 7px;
   cursor: pointer;
-  transition: border-color var(--color-dark-neutral), transform var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
 
 .reset-button:hover {
