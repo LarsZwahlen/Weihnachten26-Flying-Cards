@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
 
-
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,72 +15,67 @@
 
 <body>
 
-
   <!-- Container für die fallenden Schneeflocken -->
   <div class="background-decorations" id="snowContainer" aria-hidden="true"></div>
 
-  <!-- =====================================================================
-       SITE HEADER
-       Note: Top fairy lights (Lichterkette) intentionally omitted per spec.
-       A clean placeholder hook (.header__lights-slot) is provided at the top
-       of the header for manual addition later.
-       ===================================================================== -->
-  <header class="site-header">
-    
-    <div class="site-header__inner">
-      <!-- Brand Logo (SBW Neue Medien) -->
-      <div class="site-header__logo-wrapper">
-        <img src="assets/img/logo_sbw_neue_medien.svg" alt="Logo SBW Neue Medien" class="site-logo" />
-      </div>
-
-      <!-- Main Festive Headline -->
-      <h1 class="site-header__title">
-        Die SBW Neue Medien wünscht euch frohe Weihnachten
-        und ein glückliches neues Jahr
-      </h1>
-    </div>
-  </header>
-
-  <!-- =====================================================================
-       MAIN APPLICATION WORKSPACE
-       - Desktop (> 768px): Two-column layout (Song List left + 6x4 Grid right)
-       - Mobile (<= 768px): Single-column container with 2-column flip-card grid
-       ===================================================================== -->
-  <main class="app-main" id="appMain">
-    <div class="workspace">
-      <!-- Left Column: Interactive Song List (Visible on Desktop > 768px) -->
-      <aside class="song-sidebar" aria-label="Weihnachtssongs Auswahl">
-        <ul class="song-list" id="songList" role="listbox" aria-label="Verfügbare Weihnachtssongs">
-          <!-- Dynamically populated by script.js -->
-        </ul>
-      </aside>
-
-      <!-- Center/Right Column: Card Grid & Reset Controls -->
-      <section class="board-section" aria-label="Weihnachtskarten Spielfeld">
-        <!-- Live status region for screen readers -->
-        <div id="gameStatus" class="sr-only" aria-live="polite"></div>
-
-        <!-- 24-Card Grid Container -->
-        <div class="card-grid" id="cardGrid">
-          <!-- Dynamically populated by script.js -->
+  <div class="page-layout">
+    <!-- =====================================================================
+         SITE HEADER
+         Note: Top fairy lights (Lichterkette) intentionally omitted per spec.
+         A clean placeholder hook (.header__lights-slot) is provided at the top
+         of the header for manual addition later.
+         ===================================================================== -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <!-- Brand Logo (SBW Neue Medien) -->
+        <div class="site-header__logo-wrapper">
+          <img src="assets/img/logo_sbw_neue_medien.svg" alt="Logo SBW Neue Medien" class="site-logo" />
         </div>
 
-        <!-- Desktop Reset Action Button -->
-      </section>
-    </div>
+        <!-- Main Festive Headline -->
+        <h1 class="site-header__title">
+          Die SBW Neue Medien wünscht euch frohe Weihnachten
+          und ein glückliches neues Jahr
+        </h1>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN APPLICATION WORKSPACE
+  - Desktop (> 768px): Two-column layout (Song List left + 6x4 Grid right)
+  - Mobile (<= 768px): Single-column container with 2-column flip-card grid
+         ===================================================================== -->
+    <!-- Left Column: Interactive Song List (Visible on Desktop > 768px) -->
+    <aside class="song-sidebar" aria-label="Weihnachtssongs Auswahl">
+      <ul class="song-list" id="songList" role="listbox" aria-label="Verfügbare Weihnachtssongs">
+        <!-- Dynamically populated by script.js -->
+      </ul>
+    </aside>
+
+    <!-- Center/Right Column: Card Grid & Reset Controls -->
+    <main class="app-main board-section" id="appMain" aria-label="Weihnachtskarten Spielfeld">
+
+      <div class="game-note">
+        <p>Ordne die Weihnachtssongs ihren Sujets zu.</p>
+      </div>
+
+    <!-- Live status region for screen readers -->
+      <div id="gameStatus" class="sr-only" aria-live="polite"></div>
+
+      <!-- 24-Card Grid Container -->
+      <div class="card-grid" id="cardGrid">
+        <!-- Dynamically populated by script.js -->
+      </div>
 
 
-    <div class="game-note">
-      <p>Ordne die Weihnachtssongs ihren Sujets zu.</p>
-    </div>
-
-    <div class="board-actions">
-      <button type="button" id="resetButton" class="reset-button" aria-label="Spielstand zurücksetzen">
-        zurücksetzen
-      </button>
-    </div>
-
-  </main>
+      <!-- Desktop Reset Action Button -->
+      <div class="board-actions">
+        <button type="button" id="resetButton" class="reset-button" aria-label="Spielstand zurücksetzen">
+          zurücksetzen
+        </button>
+      </div>
+    </main>
+  </div>
 
   <!-- =====================================================================
        SITE FOOTER WITH CURVED SNOW HILLS

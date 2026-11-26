@@ -26,9 +26,9 @@
 
   /**
    * Complete dataset of all 24 Christmas cards, mapping ID, song title,
-   * artist, designer attribution, and relative image path.
+   * artist, frontImage (Sujet) and backImage (Typography back card).
    * Note: 5 songs appear twice across the 24 cards.
-   * @type {Array<{id: number, title: string, artist: string, designer: string, image: string, songKey: string}>}
+   * @type {Array<{id: number, title: string, artist: string, frontImage: string, backImage: string, songKey: string}>}
    */
   const CARDS_DATA = [
     {
@@ -36,176 +36,174 @@
       title: 'Red Water',
       artist: 'Type O Negative',
       frontImage: 'assets/img/01-red-water-front.jpg',
-      backImage: 'assets/img/01-red-water-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/01-red-water-back.jpg'
     },
     {
       id: 2,
       title: "It's Beginning to Look Like Christmas",
       artist: 'Michael Bublé',
       frontImage: 'assets/img/02-its-beginning-to-look-like-christmas-front.jpg',
-      backImage: 'assets/img/02-its-beginning-to-look-like-christmas-back.jpg' // Noch nicht vorhanden 
+      backImage: 'assets/img/02-its-beginning-to-look-like-christmas-back.jpg'
     },
     {
       id: 3,
       title: 'Merry Christmas',
       artist: 'Ed Sheeran, Elton John',
       frontImage: 'assets/img/03-merry-christmas-front.jpg',
-      backImage: 'assets/img/03-merry-christmas-back.jpg' // Noch nicht vorhanden
-      
+      backImage: 'assets/img/03-merry-christmas-back.jpg'
     },
     {
       id: 4,
       title: 'Driving Home for Christmas',
       artist: 'Chris Rea',
       frontImage: 'assets/img/04-driving-home-for-christmas-front.jpg',
-      backImage: 'assets/img/04-driving-home-for-christmas-back.jpg'  // Noch nicht vorhanden
-
+      backImage: 'assets/img/04-driving-home-for-christmas-back.jpg'
     },
     {
       id: 5,
       title: 'Wonderful Christmastime',
       artist: 'Paul McCartney',
       frontImage: 'assets/img/05-wonderful-christmastime-front.jpg',
-      backImage: 'assets/img/05-wonderful-christmastime-back.jpg',// Noch nicht vorhanden
-
+      backImage: 'assets/img/05-wonderful-christmastime-back.jpg'
     },
     {
       id: 6,
       title: "Don't Shoot Me Santa",
       artist: 'The Killers',
       frontImage: 'assets/img/06-dont-shoot-me-santa-front.jpg',
-      backImage: 'assets/img/06-dont-shoot-me-santa-back.jpg'// Noch nicht vorhanden
+      backImage: 'assets/img/06-dont-shoot-me-santa-back.jpg'
     },
     {
       id: 7,
       title: 'Santa Tell Me',
       artist: 'Ariana Grande',
       frontImage: 'assets/img/07-santa-tell-me-front.jpg',
-      backImage: 'assets/img/07-santa-tell-me-back.jpg'// Noch nicht vorhanden
+      backImage: 'assets/img/07-santa-tell-me-back.jpg'
     },
     {
       id: 8,
       title: 'Merry Christmas Everyone',
-      artist: 'Shaking Stevens',
+      artist: "Shakin' Stevens",
       frontImage: 'assets/img/08-merry-christmas-everyone-front.jpg',
-      backImage: 'assets/img/08-merry-christmas-everyone-back.jpg'// Noch nicht vorhanden
+      backImage: 'assets/img/08-merry-christmas-everyone-back.jpg'
     },
     {
       id: 9,
       title: 'Run Rudolph Run',
       artist: 'Chuck Berry',
       frontImage: 'assets/img/09-run-rudolph-run-front.jpg',
-      backImage:'assets/img/09-run-rudolph-run-back.jpg',// Noch nicht vorhanden
+      backImage: 'assets/img/09-run-rudolph-run-back.jpg'
     },
     {
       id: 10,
       title: 'Love Me Like You (Christmas Mix)',
       artist: 'Little Mix',
-      frontImage:'assets/img/10-love-me-like-you-front.jpg',
-      backImage:'assets/img/10-love-me-like-you-back.jpg'// Noch nicht vorhanden
+      frontImage: 'assets/img/10-love-me-like-you-front.jpg',
+      backImage: 'assets/img/10-love-me-like-you-back.jpg'
     },
     {
       id: 11,
       title: 'Frosty The Snowman',
       artist: '1950',
-      frontImage:'assets/img/11-frosty-the-snowman-front.jpg',
-      backImage:'assets/img/11-frosty-the-snowman-back.jpg'// Noch nicht vorhanden
+      frontImage: 'assets/img/11-frosty-the-snowman-front.jpg',
+      backImage: 'assets/img/11-frosty-the-snowman-back.jpg'
     },
     {
       id: 12,
       title: 'Mistletoe',
       artist: 'Justin Bieber',
       frontImage: 'assets/img/12-mistletoe-front.jpg',
-      backImage: 'assets/img/12-mistletoe-back.jpg'// Noch nicht vorhanden
+      backImage: 'assets/img/12-mistletoe-back.jpg'
     },
     {
       id: 13,
       title: 'Santa Tell Me',
       artist: 'Ariana Grande',
-      frontImage: 'assets/img/13-santa-tell-me-front.jpg', 
-      backImage:'assets/img/13-santa-tell-me-back.jpg' // Noch nicht vorhanden
+      frontImage: 'assets/img/13-santa-tell-me-front.jpg',
+      backImage: 'assets/img/13-santa-tell-me-back.jpg'
     },
     {
       id: 14,
       title: 'Snowman',
       artist: 'Sia',
       frontImage: 'assets/img/14-snowman-front.jpg',
-      backImage: 'assets/img/14-snowman-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/14-snowman-back.jpg'
     },
     {
       id: 15,
       title: 'Merry Christmas Everyone',
       artist: "Shakin' Stevens",
       frontImage: 'assets/img/15-merry-christmas-everyone-front.jpg',
-      backImage: 'assets/img/15-merry-christmas-everyone-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/15-merry-christmas-everyone-back.jpg'
     },
     {
       id: 16,
       title: 'Let It Snow! Let It Snow! Let It Snow!',
       artist: 'Dean Martin',
       frontImage: 'assets/img/16-let-it-snow-front.jpg',
-      backImage: 'assets/img/16-let-it-snow-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/16-let-it-snow-back.jpg'
     },
     {
       id: 17,
       title: 'Happy Xmas (War Is Over)',
       artist: 'John Lennon',
       frontImage: 'assets/img/17-happy-xmas-front.jpg',
-      backImage:'assets/img/17-happy-xmas-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/17-happy-xmas-back.jpg'
     },
     {
       id: 18,
       title: 'O Holy Night',
       artist: 'Traditional',
       frontImage: 'assets/img/18-o-holy-night-front.jpg',
-      backImage: 'assets/img/18-o-holy-night-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/18-o-holy-night-back.jpg'
     },
     {
       id: 19,
       title: 'All I Want for Christmas Is You',
       artist: 'Mariah Carey',
       frontImage: 'assets/img/19-all-i-want-for-christmas-is-you-front.jpg',
-      backImage: 'assets/img/19-all-i-want-for-christmas-is-you-back.jpg', // Noch nicht vorhanden
+      backImage: 'assets/img/19-all-i-want-for-christmas-is-you-back.jpg'
     },
     {
       id: 20,
       title: 'Snowman',
       artist: 'Sia',
       frontImage: 'assets/img/20-snowman-front.jpg',
-      backImage: 'assets/img/20-snowman-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/20-snowman-back.jpg'
     },
     {
       id: 21,
       title: 'Happy Xmas (War Is Over)',
       artist: 'John Lennon',
       frontImage: 'assets/img/21-happy-xmas-front.jpg',
-      backImage: 'assets/img/21-happy-xmas-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/21-happy-xmas-back.jpg'
     },
     {
       id: 22,
       title: 'Blue Christmas',
       artist: 'Elvis Presley',
       frontImage: 'assets/img/22-blue-christmas-front.jpg',
-      backImage: 'assets/img/22-blue-christmas-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/22-blue-christmas-back.jpg'
     },
     {
       id: 23,
       title: 'Blue Christmas',
       artist: 'Elvis Presley',
       frontImage: 'assets/img/23-blue-christmas-front.jpg',
-      backImage: 'assets/img/23-blue-christmas-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/23-blue-christmas-back.jpg'
     },
     {
       id: 24,
       title: 'Frohes Fest',
       artist: 'Die Fantastischen Vier',
       frontImage: 'assets/img/24-frohes-fest-front.jpg',
-      backImage: 'assets/img/24-frohes-fest-back.jpg' // Noch nicht vorhanden
+      backImage: 'assets/img/24-frohes-fest-back.jpg'
     }
   ].map((card) => ({
     ...card,
     songKey: `${card.title.toLowerCase()}__${card.artist.toLowerCase()}`
   }));
+
   /* ==========================================================================
      2. APPLICATION STATE & DOM REFERENCES
      ========================================================================== */
@@ -364,19 +362,31 @@
   }
 
   /* ==========================================================================
-     4. CARDS 
+     4. CARDS & IMAGE FALLBACK HELPER
      ========================================================================== */
 
   /**
-   * shown in the desktop and mobile screendesigns.
-   * @returns {string} SVG HTML string.
+   * Placeholder markup inside `.card__image-fallback` when an image file is missing.
+   * @returns {string} HTML string.
    */
-
   function getPlaceholderIconSVG() {
     return '';
   }
 
-
+  /**
+   * Attaches an error listener to a card `<img>` element so missing files
+   * degrade gracefully to `.card__image-fallback`.
+   * @param {HTMLImageElement|null} imgEl
+   */
+  function attachImageFallback(imgEl) {
+    if (!imgEl) return;
+    imgEl.addEventListener('error', () => {
+      const fallbackDiv = document.createElement('div');
+      fallbackDiv.className = 'card__image-fallback';
+      fallbackDiv.innerHTML = getPlaceholderIconSVG();
+      imgEl.replaceWith(fallbackDiv);
+    });
+  }
 
   /* ==========================================================================
      5. RENDERING FUNCTIONS (Song Sidebar & Card Grid)
@@ -396,7 +406,7 @@
       li.className = 'song-list__item';
       li.dataset.songKey = song.songKey;
       li.setAttribute('role', 'option');
-     
+
       li.innerHTML = `
         <span class="song-list__text">${song.title}</span>
         <div class="song-tooltip" aria-hidden="true">
@@ -404,7 +414,6 @@
           <span class="song-tooltip__artist">${song.artist}</span>
         </div>
       `;
-
 
       const matched = isSongCompletelyMatched(song.songKey);
       const selected = state.selectedSongKey === song.songKey && !matched;
@@ -440,6 +449,7 @@
   /**
    * Renders the 24 cards inside `#cardGrid` according to the active viewport
    * mode (Desktop memory game vs. Mobile 2-column flip cards).
+   * Both modes start with `frontImage` (0deg) visible and flip to `backImage` (180deg).
    */
   function renderCardGrid() {
     const isMobile = MOBILE_MEDIA_QUERY.matches;
@@ -463,59 +473,48 @@
         cardEl.classList.add('is-revealed');
       }
 
-      // Set descriptive accessible label
+      // Keep desktop label neutral before a card is matched so screen readers don't spoil the answer
+      const isIdentified = isMobile || isMatchedOnDesktop;
       cardEl.setAttribute(
         'aria-label',
-        isMobile || isMatchedOnDesktop
-          ? `${cardData.title} (${cardData.artist}) – Design: ${cardData.designer}`
-          : `Verdeckte Weihnachtskarte`
+        isIdentified
+          ? `${cardData.title} (${cardData.artist})`
+          : 'Weihnachtssujet – noch nicht zugeordnet'
       );
 
-      // Build inner 3D structure containing Covered Face, Artwork Face, and Mobile Back Face
+      const frontAlt = isIdentified
+        ? `Weihnachtssujet zu ${cardData.title} (${cardData.artist})`
+        : 'Weihnachtssujet';
+      const backAlt = `${cardData.title} – ${cardData.artist}`;
+
+      // Build inner 3D structure containing Front Face (frontImage) and Back Face (backImage)
       cardEl.innerHTML = `
         <div class="card__inner">
-          <!-- 1. Covered Face (Desktop default before match) -->
-          <div class="card__face card__face--covered">
-            ${getPlaceholderIconSVG()}
-          </div>
-
-          <!-- 2. Artwork Face (Desktop revealed state / Mobile initial front state) -->
-          <div class="card__face card__face--artwork">
+          <!-- 1. Front Face (0deg): Artwork Sujet -->
+          <div class="card__face card__face--front">
             <img
-              class="card__image"
-              src="${cardData.image}"
-              alt="${cardData.title} – (${cardData.artist})"
+              class="card__image card__image--front"
+              src="${cardData.frontImage}"
+              alt="${frontAlt}"
               loading="lazy"
             />
-            <!-- Desktop Hover Inspection Overlay -->
-            <div class="card__desktop-overlay">
-              <div class="card__overlay-top">
-                <span class="card__overlay-title">${cardData.title}</span>
-                <span class="card__overlay-artist">${cardData.artist}</span>
-              </div>
-              <span class="card__overlay-designer">Design: ${cardData.designer}</span>
-            </div>
           </div>
 
-          <!-- 3. Mobile Flipped Back Face (Song Title, Artist in parentheses, Designer) -->
-          <div class="card__face card__face--mobile-back">
-            <div class="card__mobile-meta">
-              <span class="card__mobile-title">${cardData.title}</span>
-              <span class="card__mobile-artist">${cardData.artist}</span>
-            </div>
-            <span class="card__mobile-designer">Design: ${cardData.designer}</span>
+          <!-- 2. Back Face (180deg): Designed Info Card (Song, Artist, Designer) -->
+          <div class="card__face card__face--back">
+            <img
+              class="card__image card__image--back"
+              src="${cardData.backImage}"
+              alt="${backAlt}"
+              loading="lazy"
+            />
           </div>
         </div>
       `;
 
-      // Graceful visual fallback if `images/sujet-X.jpg` is not yet present on disk
-      const imgEl = cardEl.querySelector('.card__image');
-      imgEl.addEventListener('error', () => {
-        const fallbackDiv = document.createElement('div');
-        fallbackDiv.className = 'card__image-fallback';
-        fallbackDiv.innerHTML = getPlaceholderIconSVG();
-        imgEl.replaceWith(fallbackDiv);
-      });
+      // Graceful visual fallback if either frontImage or backImage is not yet present on disk
+      attachImageFallback(cardEl.querySelector('.card__image--front'));
+      attachImageFallback(cardEl.querySelector('.card__image--back'));
 
       // Attach interaction listener
       cardEl.addEventListener('click', () => handleCardInteraction(cardData, cardEl));
@@ -524,18 +523,16 @@
     });
   }
 
-
   /* ==========================================================================
-       6. INTERACTION HANDLERS (Desktop Memory Logic & Mobile Flip Logic)
-       ========================================================================== */
+     6. INTERACTION HANDLERS (Desktop Memory Logic & Mobile Flip Logic)
+     ========================================================================== */
 
   /**
    * Handles selecting a song from the left column on Desktop.
-   * Blocks changing the selection while a wrong card is currently open.
+   * Blocks changing the selection while a mismatch shake animation is running.
    * @param {string} songKey Unique key of the clicked song.
    */
   function handleSongSelect(songKey) {
-    // Block song change during the 3-second mismatch preview/shake phase
     if (state.isAnimatingMismatch || isSongCompletelyMatched(songKey)) return;
 
     // Toggle or activate the clicked song
@@ -544,18 +541,18 @@
 
     const selectedSong = CARDS_DATA.find((c) => c.songKey === songKey);
     if (selectedSong && state.selectedSongKey) {
-      announceStatus(`Song ausgewählt: ${selectedSong.title}. Wähle nun eine verdeckte Karte.`);
+      announceStatus(`Song ausgewählt: ${selectedSong.title}. Wähle nun das passende Weihnachtssujet.`);
     }
   }
 
   /**
-    * Routes card clicks depending on whether the user is on Mobile or Desktop.
-    * @param {Object} cardData Data object for the clicked card.
-    * @param {HTMLElement} cardEl DOM button element of the clicked card.
-    */
+   * Routes card clicks depending on whether the user is on Mobile or Desktop.
+   * @param {Object} cardData Data object for the clicked card.
+   * @param {HTMLElement} cardEl DOM button element of the clicked card.
+   */
   function handleCardInteraction(cardData, cardEl) {
     if (MOBILE_MEDIA_QUERY.matches) {
-      // Mobile View (<= 768px): Toggle 3D flip animation on tap
+      // Mobile View (<= 768px): Toggle 3D flip between frontImage and backImage on tap
       cardEl.classList.toggle('is-flipped');
       return;
     }
@@ -566,12 +563,12 @@
 
   /**
    * Evaluates a user's attempt to match the currently selected song with a
-   * covered card in the desktop 6x4 grid.
+   * frontImage card in the desktop 6x4 grid.
    * @param {Object} cardData Data object for the clicked card.
    * @param {HTMLElement} cardEl DOM button element of the clicked card.
    */
   function handleDesktopCardAttempt(cardData, cardEl) {
-    // 1. Ignore clicks if card is already solved or if a mismatch preview is active
+    // 1. Ignore clicks if card is already solved (remains permanently on backImage) or animating
     if (state.matchedCardIds.includes(cardData.id) || state.isAnimatingMismatch) {
       return;
     }
@@ -587,16 +584,19 @@
       announceStatus('Bitte wähle zuerst links einen Weihnachtssong aus der Liste.');
       return;
     }
+
     const isMatch = cardData.songKey === state.selectedSongKey;
 
     if (isMatch) {
-      // 3A. CORRECT MATCH: Permanently reveal the card artwork & enable hover overlay
+      // 3A. CORRECT MATCH: Flip card permanently to backImage
       state.matchedCardIds.push(cardData.id);
       cardEl.classList.add('is-revealed');
-      cardEl.setAttribute(
-        'aria-label',
-        `${cardData.title} (${cardData.artist}) – Design: ${cardData.designer}`
-      );
+      cardEl.setAttribute('aria-label', `${cardData.title} (${cardData.artist})`);
+
+      const frontImg = cardEl.querySelector('.card__image--front');
+      if (frontImg) {
+        frontImg.alt = `Weihnachtssujet zu ${cardData.title} (${cardData.artist})`;
+      }
 
       // If all instances of the selected song are now matched, clear selection
       if (isSongCompletelyMatched(cardData.songKey)) {
@@ -607,33 +607,23 @@
       saveProgressToStorage();
       renderSongList();
 
-      announceStatus(
-        `Richtig zugeordnet! ${cardData.title} von ${cardData.artist}, Design: ${cardData.designer}.`
-      );
+      announceStatus(`Richtig zugeordnet! ${cardData.title} von ${cardData.artist}.`);
     } else {
-      // 3B. INCORRECT MATCH:
-      // Lock board interactions and flip the card open to show the image without hover overlay
+      // 3B. INCORRECT MATCH: Keep card on frontImage and play shake animation
       state.isAnimatingMismatch = true;
-      cardEl.classList.add('is-flipped');
-      announceStatus('Leider falsch. Merke dir das Motiv – die Karte deckt sich in 3 Sekunden wieder zu.');
-
+      cardEl.classList.add('is-mismatch');
+      announceStatus('Leider falsch. Versuche es mit einem anderen Weihnachtssujet.');
 
       window.setTimeout(() => {
-        // Trigger the shake animation while the card is still open
-        cardEl.classList.add('is-mismatch');
-
-        // After the shake animation finishes (500 ms), flip the card back down and unlock
-        window.setTimeout(() => {
-          cardEl.classList.remove('is-mismatch', 'is-flipped');
-          state.isAnimatingMismatch = false;
-        }, 300);
-      }, 800);
+        cardEl.classList.remove('is-mismatch');
+        state.isAnimatingMismatch = false;
+      }, 500);
     }
   }
 
   /**
    * Clears `localStorage` (`weihnachtskalender_fortschritt`) and resets
-   * the entire desktop game state and board.
+   * the entire desktop game state and board back to the frontImage side.
    */
   function handleResetGame() {
     try {
@@ -656,7 +646,7 @@
    * Initializes the application on page load and binds responsive and UI listeners.
    */
   function initApp() {
-    createSnowflakes(); // <-- DIESE ZEILE ERGÄNZEN
+    createSnowflakes();
 
     // Randomize mobile card order on every page load per specification
     state.mobileCardOrder = shuffleArray(CARDS_DATA.map((c) => c.id));
@@ -686,16 +676,13 @@
     initApp();
   }
 
-
-    /* ==========================================================================
+  /* ==========================================================================
      8. SNOW-FLAKES ANIMATION
      ========================================================================== */
 
   function createSnowflakes() {
     const container = document.getElementById('snowContainer');
     if (!container) return;
-
-    const isMobile = MOBILE_MEDIA_QUERY.matches;
 
     const images = ['assets/img/snowflake-silver.svg', 'assets/img/snowflake-gold.svg'];
 
@@ -715,6 +702,4 @@
       container.appendChild(flake);
     }
   }
-
-
 })();
