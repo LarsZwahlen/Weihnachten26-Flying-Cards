@@ -540,7 +540,7 @@ button,
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 75px 24px 20px;
+  padding: 110px 24px 20px;
   text-align: center;
   overflow: hidden;
 }
@@ -550,7 +550,7 @@ button,
 .site-footer::after {
   content: '';
   position: absolute;
-  bottom: -60px;
+  bottom: -75px;
   height: 200px;
   background-color: var(--color-white);
   border-radius: 50%;
@@ -661,14 +661,15 @@ button,
   }
 
   .site-footer {
-    padding: 85px 16px 24px;
+    padding: 110px 16px 24px;
   }
 
   .site-footer::before,
   .site-footer::after {
     width: 72%;
     height: 150px;
-    bottom: -55px;
+    top: 75px;
+    bottom: auto;
   }
 
   .site-footer__note {
