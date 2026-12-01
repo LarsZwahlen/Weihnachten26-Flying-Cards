@@ -44,6 +44,7 @@
   --card-radius: 12px;
   --card-shadow: 0 4px 10px rgba(64, 64, 64, 0.12);
   --transition-fast: 200ms ease;
+  --transition-medium: 400ms ease;
   --transition-flip: 600ms cubic-bezier(0.4, 0.2, 0.2, 1);
 }
 
@@ -506,40 +507,42 @@ button,
 }
 
 /* ==========================================================================
-9. DESKTOP RESET BUTTON ("zurücksetzen")
+9. DESKTOP BOARD ACTION BUTTONS
    ========================================================================== */
 .board-actions {
   margin-top: 30px;
   display: flex;
   justify-content: center;
+  gap: 15px;
   width: 100%;
 }
 
-.reset-button {
+
+.board-action-button {
   appearance: none;
   background-color: transparent;
-  border: 1px solid var(--color-dark-neutral);
+  border: 1.5px solid var(--color-card-front-border);
   color: var(--color-dark-neutral);
   font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 700;
-  padding: 10px 15px;
-  border-radius: 7px;
+  font-size: var(--fs-footer);
+  font-weight: 400;
+  padding: 7px 7px;
+  border-radius: 8px;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.reset-button:hover {
+.board-action-button:hover {
+  background-color: rgba(225, 212, 194, 0.45);
   border-color: var(--color-dark-neutral-hover);
-  color: var(--color-dark-neutral-hover);
 }
 
-.reset-button:active {
+
+.board-action-button:active {
   transform: scale(0.97);
 }
 
-.reset-button:focus-visible {
+.board-action-button:focus-visible {
   outline: 2px solid var(--color-dark-neutral);
   outline-offset: 2px;
 }
@@ -789,8 +792,7 @@ button,
     pointer-events: none;
   }
 
-  .card-wrapper:hover .card__face::after,
-  .card-wrapper:focus-within .card__face::after {
+  .card-wrapper:hover .card__face::after {
     opacity: 1;
   }
 
@@ -805,27 +807,39 @@ button,
     height: 30px;
     border-radius: 7px;
     border: none;
-    background-color: rgba(252, 247, 238, 0.92);
-    color: var(--color-dark-neutral);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    background: transparent;
+    color: var(--color-white);
+    box-shadow: none;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     opacity: 0;
     transform: scale(0.92);
-    transition: opacity var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
     -webkit-tap-highlight-color: transparent;
   }
 
   .card-wrapper:hover .card__expand-btn,
-  .card-wrapper:focus-within .card__expand-btn {
+  .card__expand-btn:focus-visible {
     opacity: 1;
     transform: scale(1);
   }
 
+  .card-grid:has(.card-wrapper:hover) .card-wrapper:not(:hover) .card__expand-btn:focus-visible {
+    opacity: 0;
+    transform: scale(0.92);
+    pointer-events: none;
+  }
+
+  .card-wrapper.is-hover-dismissed .card__expand-btn {
+    opacity: 0;
+    transform: scale(0.92);
+    pointer-events: none;
+  }
+
   .card__expand-btn:hover {
-    background-color: var(--color-white);
+    background: transparent;
     transform: scale(1.06);
   }
 
@@ -841,8 +855,8 @@ button,
   inset: 0;
   z-index: 100;
   background-color: rgba(24, 21, 18, 0.78);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -885,7 +899,7 @@ button,
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: calc(var(--card-radius) * 1.4);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
   background-color: var(--color-card-covered);
 }
 
@@ -910,25 +924,28 @@ button,
 
 /* X-Button oben rechts */
 .lightbox__close {
+  appearance: none;
   position: fixed;
   top: 24px;
   right: 28px;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background-color: rgba(64, 64, 64, 0.65);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition: transform var(--transition-medium);
   z-index: 102;
 }
 
 .lightbox__close:hover {
-  background-color: var(--color-dark-neutral);
+  background: transparent;
   transform: scale(1.06);
 }
 

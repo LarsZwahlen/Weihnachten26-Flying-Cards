@@ -213,6 +213,7 @@
     songSidebar: document.querySelector('.song-sidebar'),
     cardGrid: document.getElementById('cardGrid'),
     resetButton: document.getElementById('resetButton'),
+    revealAllButton: document.getElementById('revealAllButton'),
     gameStatus: document.getElementById('gameStatus'),
     lightbox: document.getElementById('imageLightbox'),
     lightboxImage: document.getElementById('lightboxImage'),
@@ -482,6 +483,14 @@
 
       const cardWrapper = document.createElement('div');
       cardWrapper.className = 'card-wrapper';
+      cardWrapper.addEventListener('pointerleave', () => {
+        if (
+          !cardEl.classList.contains('is-mismatch') &&
+          !cardWrapper.classList.contains('is-revealing')
+        ) {
+          cardWrapper.classList.remove('is-hover-dismissed');
+        }
+      });
 
       if (!isMobile && isMatchedOnDesktop) {
         cardEl.classList.add('is-revealed');
@@ -526,6 +535,22 @@
         </div>
 
       `;
+
+      const cardInner = cardEl.querySelector('.card__inner');
+      cardInner.addEventListener('transitionend', (event) => {
+        if (
+          event.target !== cardInner ||
+          event.propertyName !== 'transform' ||
+          !cardWrapper.classList.contains('is-revealing')
+        ) {
+          return;
+        }
+
+        cardWrapper.classList.remove('is-revealing');
+        if (!cardWrapper.matches(':hover')) {
+          cardWrapper.classList.remove('is-hover-dismissed');
+        }
+      });
 
       // Graceful visual fallback if either frontImage or backImage is not yet present on disk
       attachImageFallback(cardEl.querySelector('.card__image--front'));
@@ -596,6 +621,26 @@
   }
 
   /**
+   * Reveals a card and updates its accessible name and front-image description.
+   * @param {Object} cardData
+   * @param {HTMLElement} cardEl
+   */
+  function revealCard(cardData, cardEl) {
+    const cardWrapper = cardEl.parentElement;
+    if (cardWrapper && !cardEl.classList.contains('is-revealed')) {
+      cardWrapper.classList.add('is-hover-dismissed', 'is-revealing');
+    }
+
+    cardEl.classList.add('is-revealed');
+    cardEl.setAttribute('aria-label', `${cardData.title} (${cardData.artist})`);
+
+    const frontImg = cardEl.querySelector('.card__image--front');
+    if (frontImg) {
+      frontImg.alt = `Weihnachtssujet zu ${cardData.title} (${cardData.artist})`;
+    }
+  }
+
+  /**
    * Evaluates a user's attempt to match the currently selected song with a
    * frontImage card in the desktop 6x4 grid.
    * @param {Object} cardData Data object for the clicked card.
@@ -624,13 +669,7 @@
     if (isMatch) {
       // 3A. CORRECT MATCH: Flip card permanently to backImage
       state.matchedCardIds.push(cardData.id);
-      cardEl.classList.add('is-revealed');
-      cardEl.setAttribute('aria-label', `${cardData.title} (${cardData.artist})`);
-
-      const frontImg = cardEl.querySelector('.card__image--front');
-      if (frontImg) {
-        frontImg.alt = `Weihnachtssujet zu ${cardData.title} (${cardData.artist})`;
-      }
+      revealCard(cardData, cardEl);
 
       // If all instances of the selected song are now matched, clear selection
       if (isSongCompletelyMatched(cardData.songKey)) {
@@ -646,10 +685,17 @@
       // 3B. INCORRECT MATCH: Keep card on frontImage and play shake animation
       state.isAnimatingMismatch = true;
       cardEl.classList.add('is-mismatch');
+      const cardWrapper = cardEl.parentElement;
+      if (cardWrapper) {
+        cardWrapper.classList.add('is-hover-dismissed');
+      }
       announceStatus('Leider falsch. Versuche es mit einem anderen Weihnachtssujet.');
 
       state.mismatchTimeoutId = window.setTimeout(() => {
         cardEl.classList.remove('is-mismatch');
+        if (cardWrapper && !cardWrapper.matches(':hover')) {
+          cardWrapper.classList.remove('is-hover-dismissed');
+        }
         state.isAnimatingMismatch = false;
         state.mismatchTimeoutId = null;
       }, 500);
@@ -671,6 +717,38 @@
     renderSongList();
     renderCardGrid();
     announceStatus('Das Spiel wurde zurückgesetzt und die Karten wurden neu gemischt.');
+  }
+
+  /**
+   * Reveals every card and saves the completed game state.
+   */
+  function handleRevealAll() {
+    const cardsToReveal = CARDS_DATA.map((cardData) => {
+      const cardEl = dom.cardGrid.querySelector(`.card[data-card-id="${cardData.id}"]`);
+      if (!cardEl) {
+        throw new Error(`Could not find card ${cardData.id} while revealing the solution.`);
+      }
+
+      return { cardData, cardEl };
+    });
+
+    if (state.mismatchTimeoutId !== null) {
+      window.clearTimeout(state.mismatchTimeoutId);
+      state.mismatchTimeoutId = null;
+    }
+
+    state.isAnimatingMismatch = false;
+    state.selectedSongKey = null;
+    state.matchedCardIds = CARDS_DATA.map((card) => card.id);
+
+    cardsToReveal.forEach(({ cardData, cardEl }) => {
+      cardEl.classList.remove('is-mismatch');
+      revealCard(cardData, cardEl);
+    });
+
+    saveProgressToStorage();
+    renderSongList();
+    announceStatus('Alle Karten wurden aufgedeckt. Die Lösung wird angezeigt.');
   }
 
   /**
@@ -775,6 +853,10 @@
     // Bind desktop reset button
     if (dom.resetButton) {
       dom.resetButton.addEventListener('click', handleResetGame);
+    }
+
+    if (dom.revealAllButton) {
+      dom.revealAllButton.addEventListener('click', handleRevealAll);
     }
 
     if (dom.lightboxClose) {
