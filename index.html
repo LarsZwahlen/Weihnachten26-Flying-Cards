@@ -87,6 +87,23 @@
     </p>
   </footer>
 
+  <!-- =====================================================================
+       LIGHTBOX MODAL FOR IMAGE ZOOM
+       ===================================================================== -->
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Bild-Grossansicht" hidden>
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Grossansicht schliessen">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="lightbox__content">
+      <img alt="" class="lightbox__image" id="lightboxImage" hidden />
+      <p class="lightbox__fallback" id="lightboxFallback" hidden></p>
+    </div>
+  </div>
+
+
   <!-- Main Application Script -->
   <script src="script.js"></script>
 </body>

@@ -213,7 +213,11 @@
     songSidebar: document.querySelector('.song-sidebar'),
     cardGrid: document.getElementById('cardGrid'),
     resetButton: document.getElementById('resetButton'),
-    gameStatus: document.getElementById('gameStatus')
+    gameStatus: document.getElementById('gameStatus'),
+    lightbox: document.getElementById('imageLightbox'),
+    lightboxImage: document.getElementById('lightboxImage'),
+    lightboxFallback: document.getElementById('lightboxFallback'),
+    lightboxClose: document.getElementById('lightboxClose')
   };
 
   /**
@@ -229,8 +233,13 @@
     // Randomized order of card IDs for the mobile view (shuffled on each load)
     mobileCardOrder: [],
     // Prevents overlapping mismatch animations on a card
-    isAnimatingMismatch: false
+    isAnimatingMismatch: false,
+    mismatchTimeoutId: null
   };
+
+  let lightboxCloseTimeoutId = null;
+  let lightboxOpenFrameId = null;
+  let lightboxTriggerElement = null;
 
   /* ==========================================================================
      3. UTILITY FUNCTIONS (Shuffling, Deduplication, LocalStorage)
@@ -300,9 +309,9 @@
       const parsed = JSON.parse(rawData);
       const validIds = new Set(CARDS_DATA.map((c) => c.id));
 
-      // Validate matchedCardIds array
+      // Validate matchedCardIds array and remove duplicates from corrupted storage
       if (Array.isArray(parsed.matchedCardIds)) {
-        state.matchedCardIds = parsed.matchedCardIds.filter((id) => validIds.has(id));
+        state.matchedCardIds = [...new Set(parsed.matchedCardIds.filter((id) => validIds.has(id)))];
       } else {
         state.matchedCardIds = [];
       }
@@ -311,6 +320,7 @@
       if (
         Array.isArray(parsed.desktopCardOrder) &&
         parsed.desktopCardOrder.length === CARDS_DATA.length &&
+        new Set(parsed.desktopCardOrder).size === CARDS_DATA.length &&
         parsed.desktopCardOrder.every((id) => validIds.has(id))
       ) {
         state.desktopCardOrder = parsed.desktopCardOrder;
@@ -329,6 +339,12 @@
    * Initializes a clean, newly shuffled desktop game state and saves it.
    */
   function initializeFreshDesktopState() {
+    if (state.mismatchTimeoutId !== null) {
+      window.clearTimeout(state.mismatchTimeoutId);
+      state.mismatchTimeoutId = null;
+    }
+
+    state.isAnimatingMismatch = false;
     state.matchedCardIds = [];
     state.selectedSongKey = null;
     state.desktopCardOrder = shuffleArray(CARDS_DATA.map((c) => c.id));
@@ -366,14 +382,6 @@
      ========================================================================== */
 
   /**
-   * Placeholder markup inside `.card__image-fallback` when an image file is missing.
-   * @returns {string} HTML string.
-   */
-  function getPlaceholderIconSVG() {
-    return '';
-  }
-
-  /**
    * Attaches an error listener to a card `<img>` element so missing files
    * degrade gracefully to `.card__image-fallback`.
    * @param {HTMLImageElement|null} imgEl
@@ -382,10 +390,13 @@
     if (!imgEl) return;
     imgEl.addEventListener('error', () => {
       const fallbackDiv = document.createElement('div');
-      fallbackDiv.className = 'card__image-fallback';
-      fallbackDiv.innerHTML = getPlaceholderIconSVG();
+      const face = imgEl.classList.contains('card__image--back') ? 'back' : 'front';
+      fallbackDiv.className = `card__image-fallback card__image-fallback--${face}`;
+      fallbackDiv.textContent = imgEl.alt && imgEl.alt !== 'Weihnachtssujet'
+        ? imgEl.alt
+        : 'Bild nicht verfügbar';
       imgEl.replaceWith(fallbackDiv);
-    });
+    }, { once: true });
   }
 
   /* ==========================================================================
@@ -469,6 +480,9 @@
       cardEl.className = 'card';
       cardEl.dataset.cardId = String(cardData.id);
 
+      const cardWrapper = document.createElement('div');
+      cardWrapper.className = 'card-wrapper';
+
       if (!isMobile && isMatchedOnDesktop) {
         cardEl.classList.add('is-revealed');
       }
@@ -500,7 +514,7 @@
             />
           </div>
 
-          <!-- 2. Back Face (180deg): Designed Info Card (Song, Artist, Designer) -->
+          <!-- 2. Back Face (180deg): Designed Info Card -->
           <div class="card__face card__face--back">
             <img
               class="card__image card__image--back"
@@ -510,16 +524,36 @@
             />
           </div>
         </div>
+
       `;
 
       // Graceful visual fallback if either frontImage or backImage is not yet present on disk
       attachImageFallback(cardEl.querySelector('.card__image--front'));
       attachImageFallback(cardEl.querySelector('.card__image--back'));
 
+      const expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'card__expand-btn';
+      expandBtn.setAttribute('aria-label', `${isIdentified ? `${cardData.title} vergrössert ansehen` : 'Weihnachtssujet vergrössert ansehen'}`);
+      expandBtn.setAttribute('aria-controls', 'imageLightbox');
+      expandBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 4 20 4 20 9"></polyline>
+          <line x1="20" y1="4" x2="14" y2="10"></line>
+          <polyline points="9 20 4 20 4 15"></polyline>
+          <line x1="4" y1="20" x2="10" y2="14"></line>
+        </svg>
+      `;
+      expandBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        openLightbox(cardData, cardEl);
+      });
+
       // Attach interaction listener
       cardEl.addEventListener('click', () => handleCardInteraction(cardData, cardEl));
 
-      dom.cardGrid.appendChild(cardEl);
+      cardWrapper.append(cardEl, expandBtn);
+      dom.cardGrid.appendChild(cardWrapper);
     });
   }
 
@@ -614,9 +648,10 @@
       cardEl.classList.add('is-mismatch');
       announceStatus('Leider falsch. Versuche es mit einem anderen Weihnachtssujet.');
 
-      window.setTimeout(() => {
+      state.mismatchTimeoutId = window.setTimeout(() => {
         cardEl.classList.remove('is-mismatch');
         state.isAnimatingMismatch = false;
+        state.mismatchTimeoutId = null;
       }, 500);
     }
   }
@@ -636,6 +671,85 @@
     renderSongList();
     renderCardGrid();
     announceStatus('Das Spiel wurde zurückgesetzt und die Karten wurden neu gemischt.');
+  }
+
+  /**
+   * Öffnet die Lightbox mit dem aktuell sichtbaren Bild der Karte (frontImage oder backImage).
+   * @param {Object} cardData
+   */
+  function openLightbox(cardData, triggerElement) {
+    if (!dom.lightbox || !dom.lightboxImage || MOBILE_MEDIA_QUERY.matches) return;
+
+    if (lightboxCloseTimeoutId !== null) {
+      window.clearTimeout(lightboxCloseTimeoutId);
+      lightboxCloseTimeoutId = null;
+    }
+    if (lightboxOpenFrameId !== null) {
+      window.cancelAnimationFrame(lightboxOpenFrameId);
+    }
+
+    lightboxTriggerElement = triggerElement;
+    const isRevealed = state.matchedCardIds.includes(cardData.id);
+    dom.lightboxImage.alt = isRevealed
+      ? `${cardData.title} – ${cardData.artist}`
+      : 'Weihnachtssujet Grossansicht';
+
+    const face = isRevealed ? 'back' : 'front';
+    const cardFallback = triggerElement.querySelector(`.card__image-fallback--${face}`);
+    if (cardFallback) {
+      dom.lightboxImage.removeAttribute('src');
+      dom.lightboxImage.hidden = true;
+      if (dom.lightboxFallback) {
+        dom.lightboxFallback.textContent = cardFallback.textContent;
+        dom.lightboxFallback.hidden = false;
+      }
+    } else {
+      dom.lightboxImage.hidden = false;
+      if (dom.lightboxFallback) {
+        dom.lightboxFallback.hidden = true;
+      }
+      dom.lightboxImage.src = isRevealed ? cardData.backImage : cardData.frontImage;
+    }
+
+    dom.lightbox.hidden = false;
+    lightboxOpenFrameId = window.requestAnimationFrame(() => {
+      lightboxOpenFrameId = null;
+      dom.lightbox.classList.add('is-open');
+    });
+
+    if (dom.lightboxClose) {
+      dom.lightboxClose.focus();
+    }
+  }
+
+  /**
+   * Schliesst die Lightbox.
+   */
+  function closeLightbox() {
+    if (!dom.lightbox || dom.lightbox.hidden) return;
+
+    if (lightboxOpenFrameId !== null) {
+      window.cancelAnimationFrame(lightboxOpenFrameId);
+      lightboxOpenFrameId = null;
+    }
+    dom.lightbox.classList.remove('is-open');
+    if (lightboxCloseTimeoutId !== null) return;
+
+    lightboxCloseTimeoutId = window.setTimeout(() => {
+      dom.lightbox.hidden = true;
+      if (dom.lightboxImage) {
+        dom.lightboxImage.removeAttribute('src');
+        dom.lightboxImage.hidden = false;
+      }
+      if (dom.lightboxFallback) {
+        dom.lightboxFallback.hidden = true;
+      }
+      lightboxCloseTimeoutId = null;
+      if (lightboxTriggerElement && lightboxTriggerElement.isConnected) {
+        lightboxTriggerElement.focus();
+      }
+      lightboxTriggerElement = null;
+    }, 240);
   }
 
   /* ==========================================================================
@@ -662,6 +776,36 @@
     if (dom.resetButton) {
       dom.resetButton.addEventListener('click', handleResetGame);
     }
+
+    if (dom.lightboxClose) {
+      dom.lightboxClose.addEventListener('click', closeLightbox);
+    }
+
+    if (dom.lightbox) {
+      dom.lightbox.addEventListener('click', (event) => {
+        if (event.target === dom.lightbox) {
+          closeLightbox();
+        }
+      });
+    }
+
+    if (dom.lightboxImage && dom.lightboxFallback) {
+      dom.lightboxImage.addEventListener('error', () => {
+        if (dom.lightbox.hidden) return;
+        dom.lightboxImage.hidden = true;
+        dom.lightboxFallback.textContent = dom.lightboxImage.alt || 'Bild nicht verfügbar';
+        dom.lightboxFallback.hidden = false;
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeLightbox();
+      } else if (event.key === 'Tab' && dom.lightbox && !dom.lightbox.hidden && dom.lightboxClose) {
+        event.preventDefault();
+        dom.lightboxClose.focus();
+      }
+    });
 
     // Re-render card grid seamlessly when crossing the 768px breakpoint
     MOBILE_MEDIA_QUERY.addEventListener('change', () => {

@@ -290,8 +290,15 @@ body {
   gap: var(--grid-gap-desktop);
 }
 
+.card-wrapper {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+
 /* Individual Card Wrapper with 3D Perspective */
 .card {
+  display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -312,40 +319,40 @@ body {
   }
 
   /* Subtle organic rotation on desktop grid matching the screendesign */
-  .card:nth-child(4n + 1) .card__inner {
+  .card-wrapper:nth-child(4n + 1) .card__inner {
     transform: rotate(-1.2deg);
   }
 
-  .card:nth-child(4n + 2) .card__inner {
+  .card-wrapper:nth-child(4n + 2) .card__inner {
     transform: rotate(1.1deg);
   }
 
-  .card:nth-child(4n + 3) .card__inner {
+  .card-wrapper:nth-child(4n + 3) .card__inner {
     transform: rotate(-0.8deg);
   }
 
-  .card:nth-child(4n + 4) .card__inner {
+  .card-wrapper:nth-child(4n + 4) .card__inner {
     transform: rotate(1.4deg);
   }
 
   /* Flip state preserves organic tilt on desktop */
-  .card:nth-child(4n + 1).is-revealed .card__inner,
-  .card:nth-child(4n + 1).is-flipped .card__inner {
+  .card-wrapper:nth-child(4n + 1) .card.is-revealed .card__inner,
+  .card-wrapper:nth-child(4n + 1) .card.is-flipped .card__inner {
     transform: rotate(-1.2deg) rotateY(180deg);
   }
 
-  .card:nth-child(4n + 2).is-revealed .card__inner,
-  .card:nth-child(4n + 2).is-flipped .card__inner {
+  .card-wrapper:nth-child(4n + 2) .card.is-revealed .card__inner,
+  .card-wrapper:nth-child(4n + 2) .card.is-flipped .card__inner {
     transform: rotate(1.1deg) rotateY(180deg);
   }
 
-  .card:nth-child(4n + 3).is-revealed .card__inner,
-  .card:nth-child(4n + 3).is-flipped .card__inner {
+  .card-wrapper:nth-child(4n + 3) .card.is-revealed .card__inner,
+  .card-wrapper:nth-child(4n + 3) .card.is-flipped .card__inner {
     transform: rotate(-0.8deg) rotateY(180deg);
   }
 
-  .card:nth-child(4n + 4).is-revealed .card__inner,
-  .card:nth-child(4n + 4).is-flipped .card__inner {
+  .card-wrapper:nth-child(4n + 4) .card.is-revealed .card__inner,
+  .card-wrapper:nth-child(4n + 4) .card.is-flipped .card__inner {
     transform: rotate(1.4deg) rotateY(180deg);
   }
 }
@@ -372,7 +379,7 @@ button,
   transition: transform var(--transition-flip), box-shadow var(--transition-fast);
 }
 
-.card:hover .card__inner {
+.card-wrapper:hover .card__inner {
   box-shadow: 0 6px 14px rgba(64, 64, 64, 0.18);
 }
 
@@ -759,4 +766,173 @@ button,
   100% {
     transform: translateY(110vh) rotate(360deg);
   }
+}
+
+
+
+/* ==========================================================================
+15. DESKTOP HOVER VIGNETTE, EXPAND ICON & LIGHTBOX MODAL
+   ========================================================================== */
+.card__expand-btn {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .card__face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(ellipse at center, transparent 48%, rgba(28, 24, 19, 0.34) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    pointer-events: none;
+  }
+
+  .card-wrapper:hover .card__face::after,
+  .card-wrapper:focus-within .card__face::after {
+    opacity: 1;
+  }
+
+  /* Vergrössern-Button oben rechts */
+  .card__expand-btn {
+    appearance: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: none;
+    background-color: rgba(252, 247, 238, 0.92);
+    color: var(--color-dark-neutral);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card-wrapper:hover .card__expand-btn,
+  .card-wrapper:focus-within .card__expand-btn {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .card__expand-btn:hover {
+    background-color: var(--color-white);
+    transform: scale(1.06);
+  }
+
+  .card__expand-btn:focus-visible {
+    outline: 2px solid var(--color-dark-neutral);
+    outline-offset: 2px;
+  }
+}
+
+/* Lightbox Backdrop & zentriertes Bild */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(24, 21, 18, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__content {
+  position: relative;
+  max-width: min(82vw, 660px);
+  max-height: 82vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.95);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.is-open .lightbox__content {
+  transform: scale(1);
+}
+
+.lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: calc(var(--card-radius) * 1.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  background-color: var(--color-card-covered);
+}
+
+.lightbox__image[hidden],
+.lightbox__fallback[hidden] {
+  display: none;
+}
+
+.lightbox__fallback {
+  width: min(82vw, 660px);
+  min-height: min(60vh, 420px);
+  padding: 32px;
+  border-radius: calc(var(--card-radius) * 1.4);
+  background-color: var(--color-card-covered);
+  color: var(--color-dark-neutral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* X-Button oben rechts */
+.lightbox__close {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(64, 64, 64, 0.65);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  z-index: 102;
+}
+
+.lightbox__close:hover {
+  background-color: var(--color-dark-neutral);
+  transform: scale(1.06);
+}
+
+.lightbox__close:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
 }
