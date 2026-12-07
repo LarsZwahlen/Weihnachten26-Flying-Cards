@@ -535,7 +535,7 @@ button,
   padding: 10px 16px;
   border-radius: 999px;
   background: white;
-  box-shadow: 0 4px 14px rgba(64, 64, 64, 0.16);
+  box-shadow: 0 4px 14px rgba(4, 4, 4, 0.16);
   color: var(--color-dark-neutral);
   font-size: var(--fs-footer);
   text-align: center;
