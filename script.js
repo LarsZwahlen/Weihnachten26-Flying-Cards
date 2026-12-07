@@ -214,6 +214,7 @@
     cardGrid: document.getElementById('cardGrid'),
     resetButton: document.getElementById('resetButton'),
     revealAllButton: document.getElementById('revealAllButton'),
+    boardMessage: document.getElementById('boardMessage'),
     gameStatus: document.getElementById('gameStatus'),
     lightbox: document.getElementById('imageLightbox'),
     lightboxImage: document.getElementById('lightboxImage'),
@@ -241,6 +242,44 @@
   let lightboxCloseTimeoutId = null;
   let lightboxOpenFrameId = null;
   let lightboxTriggerElement = null;
+  let boardMessageTimeoutId = null;
+  let boardMessageHideTimeoutId = null;
+
+  function hideBoardMessage() {
+    if (boardMessageTimeoutId !== null) {
+      window.clearTimeout(boardMessageTimeoutId);
+      boardMessageTimeoutId = null;
+    }
+    if (boardMessageHideTimeoutId !== null) {
+      window.clearTimeout(boardMessageHideTimeoutId);
+      boardMessageHideTimeoutId = null;
+    }
+    if (dom.boardMessage) {
+      dom.boardMessage.classList.remove('is-visible');
+      dom.boardMessage.textContent = '';
+      dom.boardMessage.hidden = true;
+    }
+  }
+
+  function showBoardMessage(message) {
+    if (!dom.boardMessage) return;
+
+    hideBoardMessage();
+    dom.boardMessage.textContent = message;
+    dom.boardMessage.hidden = false;
+    void dom.boardMessage.offsetWidth;
+    dom.boardMessage.classList.add('is-visible');
+
+    boardMessageTimeoutId = window.setTimeout(() => {
+      dom.boardMessage.classList.remove('is-visible');
+      boardMessageTimeoutId = null;
+      boardMessageHideTimeoutId = window.setTimeout(() => {
+        dom.boardMessage.hidden = true;
+        dom.boardMessage.textContent = '';
+        boardMessageHideTimeoutId = null;
+      }, 220);
+    }, 1300);
+  }
 
   /* ==========================================================================
      3. UTILITY FUNCTIONS (Shuffling, Deduplication, LocalStorage)
@@ -660,7 +699,8 @@
         void dom.songSidebar.offsetWidth;
         dom.songSidebar.classList.add('is-nudged');
       }
-      announceStatus('Bitte wähle zuerst links einen Weihnachtssong aus der Liste.');
+      showBoardMessage('Wähle zuerst einen Songtitel aus.');
+      announceStatus('Wähle zuerst einen Songtitel aus.');
       return;
     }
 
@@ -716,6 +756,7 @@
     initializeFreshDesktopState();
     renderSongList();
     renderCardGrid();
+    hideBoardMessage();
     announceStatus('Das Spiel wurde zurückgesetzt und die Karten wurden neu gemischt.');
   }
 
@@ -723,6 +764,13 @@
    * Reveals every card and saves the completed game state.
    */
   function handleRevealAll() {
+    if (CARDS_DATA.every((card) => state.matchedCardIds.includes(card.id))) {
+      const message = 'Alle Karten sind bereits aufgedeckt.';
+      showBoardMessage(message);
+      announceStatus(message);
+      return;
+    }
+
     const cardsToReveal = CARDS_DATA.map((cardData) => {
       const cardEl = dom.cardGrid.querySelector(`.card[data-card-id="${cardData.id}"]`);
       if (!cardEl) {

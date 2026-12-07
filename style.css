@@ -512,11 +512,47 @@ button,
 .board-actions {
   margin-top: 30px;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.board-actions__buttons {
+  display: flex;
   justify-content: center;
   gap: 15px;
   width: 100%;
 }
 
+.board-actions__message {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 24px;
+  max-width: min(90vw, 460px);
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 4px 14px rgba(64, 64, 64, 0.16);
+  color: var(--color-dark-neutral);
+  font-size: var(--fs-footer);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.board-actions__message.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.board-actions__message[hidden] {
+  display: none;
+}
 
 .board-action-button {
   appearance: none;
