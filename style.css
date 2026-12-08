@@ -59,20 +59,23 @@
   padding: 0;
 }
 
-html,
-body {
+html {
   min-height: 100%;
+  background-color: var(--color-bg-bottom);
+  background-image: linear-gradient(180deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
+  background-attachment: scroll;
 }
 
 body {
+  min-height: 100%;
   font-family: var(--font-sans);
   color: var(--color-dark-neutral);
-  background: linear-gradient(180deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
-  background-attachment: fixed;
+  background: transparent;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
 }
@@ -609,11 +612,14 @@ button,
 .site-footer {
   position: relative;
   z-index: 2;
+  isolation: isolate;
   width: 100%;
   padding: 110px 24px 20px;
   text-align: center;
   overflow: hidden;
+  overflow: clip;
 }
+
 
 /* Left & Right Curved White Snow Hills matching the screendesigns */
 .site-footer::before,
@@ -626,6 +632,10 @@ button,
   border-radius: 50%;
   z-index: -1;
   pointer-events: none;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .site-footer::before {

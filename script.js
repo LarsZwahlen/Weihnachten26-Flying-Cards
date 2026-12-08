@@ -559,7 +559,7 @@
               class="card__image card__image--front"
               src="${cardData.frontImage}"
               alt="${frontAlt}"
-              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -569,11 +569,10 @@
               class="card__image card__image--back"
               src="${cardData.backImage}"
               alt="${backAlt}"
-              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
-
       `;
 
       const cardInner = cardEl.querySelector('.card__inner');
@@ -894,7 +893,7 @@
    */
   function initApp() {
     createSnowflakes();
-
+    if (MOBILE_MEDIA_QUERY.matches) return;
     // Randomize mobile card order on every page load per specification
     state.mobileCardOrder = shuffleArray(CARDS_DATA.map((c) => c.id));
 
