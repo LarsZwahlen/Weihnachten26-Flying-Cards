@@ -893,7 +893,6 @@
    */
   function initApp() {
     createSnowflakes();
-    if (MOBILE_MEDIA_QUERY.matches) return;
     // Randomize mobile card order on every page load per specification
     state.mobileCardOrder = shuffleArray(CARDS_DATA.map((c) => c.id));
 
