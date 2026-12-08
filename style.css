@@ -2,7 +2,7 @@
 1. DESIGN TOKENS & CSS CUSTOM PROPERTIES
    ========================================================================== */
 
-/* Fonts */ 
+/* Fonts */
 @font-face {
   font-family: 'Intro';
   src: url('assets/fonts/intro-light.woff2') format('woff2');
@@ -27,7 +27,7 @@
   --color-dark-neutral-hover: #797979;
   --color-bg-top: #FCF7EE;
   --color-bg-bottom: #F3E6D5;
-  --color-card-covered: #E6E6E6;
+  --color-card-covered: #EAE0D2;
   --color-white: #FFFFFF;
 
   --font-sans: 'Intro', system-ui, -apple-system, sans-serif;
@@ -60,6 +60,7 @@
 }
 
 html {
+  color-scheme: only light;
   min-height: 100%;
   background-color: var(--color-bg-bottom);
   background-image: linear-gradient(180deg, var(--color-bg-top) 0%, var(--color-bg-bottom) 100%);
@@ -430,13 +431,26 @@ button,
   visibility: visible;
 }
 
+
 .card__image {
   width: 100%;
   height: 100%;
   border-radius: var(--card-radius);
   object-fit: cover;
   display: block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(1.04);
+  transition: opacity 320ms ease-out, filter 380ms ease-out, transform 380ms ease-out;
 }
+
+.card__image.is-loaded {
+  opacity: 1;
+  filter: none;
+  transform: scale(1);
+}
+
+
 
 /* Fallback state when a local image file is not yet available */
 .card__image-fallback {
@@ -454,6 +468,7 @@ button,
 
 /* Mobile Face Positioning & Flip State (<= 768px) */
 @media (max-width: 768px) {
+
   .card__face--front,
   .card__face--back {
     border: none;
@@ -467,6 +482,7 @@ button,
 
 
 @media (min-width: 769px) {
+
   .card__face--front .card__image,
   .card__face--front .card__image-fallback {
     border-radius: calc(var(--card-radius) - 2px);
@@ -477,6 +493,7 @@ button,
 8. INCORRECT MATCH SHAKE ANIMATION (Desktop Gameplay Feedback)
    ========================================================================== */
 @keyframes cardMismatchShake {
+
   0%,
   100% {
     transform: translateX(0);
@@ -505,6 +522,7 @@ button,
 
 /* Subtle highlight pulse when user clicks a card before selecting a song */
 @keyframes sidebarAttentionPulse {
+
   0%,
   100% {
     transform: translateX(0);
@@ -728,7 +746,7 @@ button,
   }
 
   .song-sidebar,
-  .board-actions, 
+  .board-actions,
   .game-note {
     display: none;
   }
@@ -832,6 +850,7 @@ button,
   0% {
     transform: translateY(0) rotate(0deg);
   }
+
   100% {
     transform: translateY(110vh) rotate(360deg);
   }
@@ -859,7 +878,7 @@ button,
     border-radius: var(--card-radius);
     pointer-events: none;
   }
-  
+
   .card__face--front::after {
     border-radius: calc(var(--card-radius) - 2px);
   }

@@ -426,8 +426,19 @@
    * degrade gracefully to `.card__image-fallback`.
    * @param {HTMLImageElement|null} imgEl
    */
-  function attachImageFallback(imgEl) {
+  function attachImageLifecycle(imgEl) {
     if (!imgEl) return;
+
+    const markLoaded = () => {
+      imgEl.classList.add('is-loaded');
+    };
+
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+      markLoaded();
+    } else {
+      imgEl.addEventListener('load', markLoaded, { once: true });
+    }
+
     imgEl.addEventListener('error', () => {
       const fallbackDiv = document.createElement('div');
       const face = imgEl.classList.contains('card__image--back') ? 'back' : 'front';
@@ -592,9 +603,9 @@
       });
 
       // Graceful visual fallback if either frontImage or backImage is not yet present on disk
-      attachImageFallback(cardEl.querySelector('.card__image--front'));
-      attachImageFallback(cardEl.querySelector('.card__image--back'));
-
+      attachImageLifecycle(cardEl.querySelector('.card__image--front'));
+      attachImageLifecycle(cardEl.querySelector('.card__image--back'));
+      
       const expandBtn = document.createElement('button');
       expandBtn.type = 'button';
       expandBtn.className = 'card__expand-btn';
