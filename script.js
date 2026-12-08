@@ -515,9 +515,10 @@
       const isMatchedOnDesktop = state.matchedCardIds.includes(cardData.id);
 
       // Create accessible button container for the card
-      const cardEl = document.createElement('button');
-      cardEl.type = 'button';
+      const cardEl = document.createElement('div');
       cardEl.className = 'card';
+      cardEl.setAttribute('role', 'button');
+      cardEl.tabIndex = 0;
       cardEl.dataset.cardId = String(cardData.id);
 
       const cardWrapper = document.createElement('div');
@@ -615,6 +616,12 @@
 
       // Attach interaction listener
       cardEl.addEventListener('click', () => handleCardInteraction(cardData, cardEl));
+      cardEl.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          handleCardInteraction(cardData, cardEl);
+        }
+      });
 
       cardWrapper.append(cardEl, expandBtn);
       dom.cardGrid.appendChild(cardWrapper);

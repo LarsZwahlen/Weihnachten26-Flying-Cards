@@ -293,7 +293,6 @@ body {
 
 .card-wrapper {
   position: relative;
-  isolation: isolate;
   width: 100%;
 }
 
@@ -303,9 +302,11 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
+  -webkit-perspective: 1000px;
   perspective: 1000px;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
   border: none;
   background: transparent;
   padding: 0;
@@ -369,19 +370,14 @@ button,
   border-radius: var(--card-radius);
 }
 
-/* 3D Rotating Inner Container */
+/* 3D Rotating Inner Container (WICHTIG: kein border-radius und kein box-shadow hier!) */
 .card__inner {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
-  transition: transform var(--transition-flip), box-shadow var(--transition-fast);
-}
-
-.card-wrapper:hover .card__inner {
-  box-shadow: 0 6px 14px rgba(64, 64, 64, 0.18);
+  transition: transform 500ms ease-in-out;
 }
 
 /* Shared Face Styling */
@@ -391,36 +387,50 @@ button,
   width: 100%;
   height: 100%;
   border-radius: var(--card-radius);
-  backface-visibility: hidden;
+  box-shadow: var(--card-shadow);
   -webkit-backface-visibility: hidden;
-  overflow: hidden;
-  background-clip: padding-box;
-  -webkit-background-clip: padding-box;
+  backface-visibility: hidden;
   background-color: var(--color-card-covered);
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-/* --------------------------------------------------------------------------
-   CARD FACES:
-   - Front face (0deg): frontImage (Desktop mit Rahmen, Mobile ohne Rahmen)
-   - Back face (180deg): backImage (Desktop & Mobile ohne Rahmen)
-   -------------------------------------------------------------------------- */
+.card-wrapper:hover .card__face {
+  box-shadow: 0 6px 14px rgba(64, 64, 64, 0.18);
+}
+
+/* Front Face (0deg): Wechselt exakt bei 250ms (90°-Winkel) */
 .card__face--front {
+  -webkit-transform: rotateY(0deg);
   transform: rotateY(0deg);
   border: 2px solid var(--color-card-front-border);
+  visibility: visible;
+  transition: visibility 0s linear 250ms, box-shadow var(--transition-fast);
 }
 
+/* Back Face (180deg): Wechselt exakt bei 250ms (90°-Winkel) */
 .card__face--back {
+  -webkit-transform: rotateY(180deg);
   transform: rotateY(180deg);
   background-color: var(--color-bg-bottom);
   border: none;
+  visibility: hidden;
+  transition: visibility 0s linear 250ms, box-shadow var(--transition-fast);
+}
+
+/* Sichtbarkeit beim Umdrehen (Mobile & Desktop) */
+.card.is-flipped .card__face--front,
+.card.is-revealed .card__face--front {
+  visibility: hidden;
+}
+
+.card.is-flipped .card__face--back,
+.card.is-revealed .card__face--back {
+  visibility: visible;
 }
 
 .card__image {
   width: 100%;
   height: 100%;
+  border-radius: var(--card-radius);
   object-fit: cover;
   display: block;
 }
@@ -429,6 +439,7 @@ button,
 .card__image-fallback {
   width: 100%;
   height: 100%;
+  border-radius: var(--card-radius);
   background-color: var(--color-card-covered);
   display: flex;
   flex-direction: column;
@@ -446,7 +457,16 @@ button,
   }
 
   .card.is-flipped .card__inner {
+    -webkit-transform: rotateY(180deg);
     transform: rotateY(180deg);
+  }
+}
+
+
+@media (min-width: 769px) {
+  .card__face--front .card__image,
+  .card__face--front .card__image-fallback {
+    border-radius: calc(var(--card-radius) - 2px);
   }
 }
 
@@ -821,11 +841,17 @@ button,
     content: '';
     position: absolute;
     inset: 0;
+    border-radius: var(--card-radius);
     z-index: 1;
     background: radial-gradient(ellipse at center, transparent 48%, rgba(28, 24, 19, 0.34) 100%);
     opacity: 0;
     transition: opacity var(--transition-fast);
+    border-radius: var(--card-radius);
     pointer-events: none;
+  }
+  
+  .card__face--front::after {
+    border-radius: calc(var(--card-radius) - 2px);
   }
 
   .card-wrapper:hover .card__face::after {
