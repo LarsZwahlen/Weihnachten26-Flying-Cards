@@ -21,6 +21,8 @@
 
 :root {
   /* Color Palette */
+  color-scheme: only light; /* Only Light-Mode */
+  --color-accent-beige: #E1D4C2;
   --color-accent-beige: #E1D4C2;
   --color-card-front-border: #c7b7a1;
   --color-dark-neutral: #404040;
