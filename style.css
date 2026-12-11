@@ -435,13 +435,15 @@ button,
   visibility: visible;
 }
 
-
 .card__image {
   width: 100%;
   height: 100%;
   border-radius: var(--card-radius);
   object-fit: cover;
   display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
   opacity: 0;
   filter: blur(8px);
   transform: scale(1.04);
@@ -977,12 +979,18 @@ button,
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: scale(0.95);
+  border-radius: calc(var(--card-radius) * 1.4);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  background-color: var(--color-card-covered);
+  -webkit-transform: translateZ(0) scale(0.95);
+  transform: translateZ(0) scale(0.95);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lightbox.is-open .lightbox__content {
-  transform: scale(1);
+  -webkit-transform: translateZ(0) scale(1);
+  transform: translateZ(0) scale(1);
 }
 
 .lightbox__image {
@@ -993,9 +1001,10 @@ button,
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: calc(var(--card-radius) * 1.4);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-  background-color: var(--color-card-covered);
+  border-radius: 0;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 .lightbox__image[hidden],
