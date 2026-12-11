@@ -646,6 +646,9 @@
         longPressTimerId = window.setTimeout(() => {
           longPressTriggered = true;
           longPressTimerId = null;
+          if (window.getSelection) {                  
+            window.getSelection().removeAllRanges();  
+          }
           openLightbox(cardData, cardEl);
         }, 400);
       });

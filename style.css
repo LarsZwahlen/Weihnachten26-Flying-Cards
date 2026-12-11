@@ -378,11 +378,19 @@ button,
   border-radius: var(--card-radius);
 }
 
-/* 3D Rotating Inner Container (WICHTIG: kein border-radius und kein box-shadow hier!) */
+.card,
+.card * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
 .card__inner {
   position: relative;
   width: 100%;
   height: 100%;
+  pointer-events: none;
   -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
   transition: transform 500ms ease-in-out;
