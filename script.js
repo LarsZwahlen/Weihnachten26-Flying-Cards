@@ -605,7 +605,7 @@
       // Graceful visual fallback if either frontImage or backImage is not yet present on disk
       attachImageLifecycle(cardEl.querySelector('.card__image--front'));
       attachImageLifecycle(cardEl.querySelector('.card__image--back'));
-      
+
       const expandBtn = document.createElement('button');
       expandBtn.type = 'button';
       expandBtn.className = 'card__expand-btn';
@@ -624,8 +624,58 @@
         openLightbox(cardData, cardEl);
       });
 
+      // 400ms Long-Press für Touch-Geräte (ab Tablet-Breite > 768px)
+      let longPressTimerId = null;
+      let longPressTriggered = false;
+      let startX = 0;
+      let startY = 0;
+
+      const cancelLongPress = () => {
+        if (longPressTimerId !== null) {
+          window.clearTimeout(longPressTimerId);
+          longPressTimerId = null;
+        }
+      };
+
+      cardEl.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || MOBILE_MEDIA_QUERY.matches) return;
+        longPressTriggered = false;
+        startX = event.clientX;
+        startY = event.clientY;
+
+        longPressTimerId = window.setTimeout(() => {
+          longPressTriggered = true;
+          longPressTimerId = null;
+          openLightbox(cardData, cardEl);
+        }, 400);
+      });
+
+      cardEl.addEventListener('pointermove', (event) => {
+        if (longPressTimerId === null) return;
+        if (Math.abs(event.clientX - startX) > 10 || Math.abs(event.clientY - startY) > 10) {
+          cancelLongPress();
+        }
+      });
+
+      cardEl.addEventListener('pointerup', cancelLongPress);
+      cardEl.addEventListener('pointerleave', cancelLongPress);
+      cardEl.addEventListener('pointercancel', cancelLongPress);
+
+      cardEl.addEventListener('contextmenu', (event) => {
+        if (!MOBILE_MEDIA_QUERY.matches) {
+          event.preventDefault();
+        }
+      });
+
       // Attach interaction listener
-      cardEl.addEventListener('click', () => handleCardInteraction(cardData, cardEl));
+      cardEl.addEventListener('click', () => {
+        if (longPressTriggered) {
+          longPressTriggered = false;
+          return;
+        }
+        handleCardInteraction(cardData, cardEl);
+      });
+
       cardEl.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
