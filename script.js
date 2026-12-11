@@ -650,7 +650,7 @@
             window.getSelection().removeAllRanges();  
           }
           openLightbox(cardData, cardEl);
-        }, 300);
+        }, 200);
       });
 
       cardEl.addEventListener('pointermove', (event) => {
