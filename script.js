@@ -35,169 +35,169 @@
       id: 1,
       title: 'Red Water',
       artist: 'Type O Negative',
-      frontImage: 'assets/img/01-red-water-front.jpg',
-      backImage: 'assets/img/01-red-water-back.jpg'
+      frontImage: 'assets/img/front/01-red-water-front.jpg',
+      backImage: 'assets/img/back/01-red-water-back.jpg'
     },
     {
       id: 2,
       title: "It's Beginning to Look Like Christmas",
       artist: 'Michael Bublé',
-      frontImage: 'assets/img/02-its-beginning-to-look-like-christmas-front.jpg',
-      backImage: 'assets/img/02-its-beginning-to-look-like-christmas-back.jpg'
+      frontImage: 'assets/img/front/02-its-beginning-to-look-like-christmas-front.jpg',
+      backImage: 'assets/img/back/02-its-beginning-to-look-like-christmas-back.jpg'
     },
     {
       id: 3,
       title: 'Merry Christmas',
       artist: 'Ed Sheeran, Elton John',
-      frontImage: 'assets/img/03-merry-christmas-front.jpg',
-      backImage: 'assets/img/03-merry-christmas-back.jpg'
+      frontImage: 'assets/img/front/03-merry-christmas-front.jpg',
+      backImage: 'assets/img/back/03-merry-christmas-back.jpg'
     },
     {
       id: 4,
       title: 'Driving Home for Christmas',
       artist: 'Chris Rea',
-      frontImage: 'assets/img/04-driving-home-for-christmas-front.jpg',
-      backImage: 'assets/img/04-driving-home-for-christmas-back.jpg'
+      frontImage: 'assets/img/front/04-driving-home-for-christmas-front.jpg',
+      backImage: 'assets/img/back/04-driving-home-for-christmas-back.jpg'
     },
     {
       id: 5,
       title: 'Wonderful Christmastime',
       artist: 'Paul McCartney',
-      frontImage: 'assets/img/05-wonderful-christmastime-front.jpg',
-      backImage: 'assets/img/05-wonderful-christmastime-back.jpg'
+      frontImage: 'assets/img/front/05-wonderful-christmastime-front.jpg',
+      backImage: 'assets/img/back/05-wonderful-christmastime-back.jpg'
     },
     {
       id: 6,
       title: "Don't Shoot Me Santa",
       artist: 'The Killers',
-      frontImage: 'assets/img/06-dont-shoot-me-santa-front.jpg',
-      backImage: 'assets/img/06-dont-shoot-me-santa-back.jpg'
+      frontImage: 'assets/img/front/06-dont-shoot-me-santa-front.jpg',
+      backImage: 'assets/img/back/06-dont-shoot-me-santa-back.jpg'
     },
     {
       id: 7,
       title: 'Santa Tell Me',
       artist: 'Ariana Grande',
-      frontImage: 'assets/img/07-santa-tell-me-front.jpg',
-      backImage: 'assets/img/07-santa-tell-me-back.jpg'
+      frontImage: 'assets/img/front/07-santa-tell-me-front.jpg',
+      backImage: 'assets/img/back/07-santa-tell-me-back.jpg'
     },
     {
       id: 8,
       title: 'Merry Christmas Everyone',
       artist: "Shakin' Stevens",
-      frontImage: 'assets/img/08-merry-christmas-everyone-front.jpg',
-      backImage: 'assets/img/08-merry-christmas-everyone-back.jpg'
+      frontImage: 'assets/img/front/08-merry-christmas-everyone-front.jpg',
+      backImage: 'assets/img/back/08-merry-christmas-everyone-back.jpg'
     },
     {
       id: 9,
       title: 'Run Rudolph Run',
       artist: 'Chuck Berry',
-      frontImage: 'assets/img/09-run-rudolph-run-front.jpg',
-      backImage: 'assets/img/09-run-rudolph-run-back.jpg'
+      frontImage: 'assets/img/front/09-run-rudolph-run-front.jpg',
+      backImage: 'assets/img/back/09-run-rudolph-run-back.jpg'
     },
     {
       id: 10,
       title: 'Love Me Like You (Christmas Mix)',
       artist: 'Little Mix',
-      frontImage: 'assets/img/10-love-me-like-you-front.jpg',
-      backImage: 'assets/img/10-love-me-like-you-back.jpg'
+      frontImage: 'assets/img/front/10-love-me-like-you-front.jpg',
+      backImage: 'assets/img/back/10-love-me-like-you-back.jpg'
     },
     {
       id: 11,
       title: 'Frosty The Snowman',
       artist: '1950',
-      frontImage: 'assets/img/11-frosty-the-snowman-front.jpg',
-      backImage: 'assets/img/11-frosty-the-snowman-back.jpg'
+      frontImage: 'assets/img/front/11-frosty-the-snowman-front.jpg',
+      backImage: 'assets/img/back/11-frosty-the-snowman-back.jpg'
     },
     {
       id: 12,
       title: 'Mistletoe',
       artist: 'Justin Bieber',
-      frontImage: 'assets/img/12-mistletoe-front.jpg',
-      backImage: 'assets/img/12-mistletoe-back.jpg'
+      frontImage: 'assets/img/front/12-mistletoe-front.jpg',
+      backImage: 'assets/img/back/12-mistletoe-back.jpg'
     },
     {
       id: 13,
       title: 'Santa Tell Me',
       artist: 'Ariana Grande',
-      frontImage: 'assets/img/13-santa-tell-me-front.jpg',
-      backImage: 'assets/img/13-santa-tell-me-back.jpg'
+      frontImage: 'assets/img/front/13-santa-tell-me-front.jpg',
+      backImage: 'assets/img/back/13-santa-tell-me-back.jpg'
     },
     {
       id: 14,
       title: 'Snowman',
       artist: 'Sia',
-      frontImage: 'assets/img/14-snowman-front.jpg',
-      backImage: 'assets/img/14-snowman-back.jpg'
+      frontImage: 'assets/img/front/14-snowman-front.jpg',
+      backImage: 'assets/img/back/14-snowman-back.jpg'
     },
     {
       id: 15,
       title: 'Merry Christmas Everyone',
       artist: "Shakin' Stevens",
-      frontImage: 'assets/img/15-merry-christmas-everyone-front.jpg',
-      backImage: 'assets/img/15-merry-christmas-everyone-back.jpg'
+      frontImage: 'assets/img/front/15-merry-christmas-everyone-front.jpg',
+      backImage: 'assets/img/back/15-merry-christmas-everyone-back.jpg'
     },
     {
       id: 16,
       title: 'Let It Snow! Let It Snow! Let It Snow!',
       artist: 'Dean Martin',
-      frontImage: 'assets/img/16-let-it-snow-front.jpg',
-      backImage: 'assets/img/16-let-it-snow-back.jpg'
+      frontImage: 'assets/img/front/16-let-it-snow-front.jpg',
+      backImage: 'assets/img/back/16-let-it-snow-back.jpg'
     },
     {
       id: 17,
       title: 'Happy Xmas (War Is Over)',
       artist: 'John Lennon',
-      frontImage: 'assets/img/17-happy-xmas-front.jpg',
-      backImage: 'assets/img/17-happy-xmas-back.jpg'
+      frontImage: 'assets/img/front/17-happy-xmas-front.jpg',
+      backImage: 'assets/img/back/17-happy-xmas-back.jpg'
     },
     {
       id: 18,
       title: 'O Holy Night',
       artist: 'Traditional',
-      frontImage: 'assets/img/18-o-holy-night-front.jpg',
-      backImage: 'assets/img/18-o-holy-night-back.jpg'
+      frontImage: 'assets/img/front/18-o-holy-night-front.jpg',
+      backImage: 'assets/img/back/18-o-holy-night-back.jpg'
     },
     {
       id: 19,
       title: 'All I Want for Christmas Is You',
       artist: 'Mariah Carey',
-      frontImage: 'assets/img/19-all-i-want-for-christmas-is-you-front.jpg',
-      backImage: 'assets/img/19-all-i-want-for-christmas-is-you-back.jpg'
+      frontImage: 'assets/img/front/19-all-i-want-for-christmas-is-you-front.jpg',
+      backImage: 'assets/img/back/19-all-i-want-for-christmas-is-you-back.jpg'
     },
     {
       id: 20,
       title: 'Snowman',
       artist: 'Sia',
-      frontImage: 'assets/img/20-snowman-front.jpg',
-      backImage: 'assets/img/20-snowman-back.jpg'
+      frontImage: 'assets/img/front/20-snowman-front.jpg',
+      backImage: 'assets/img/back/20-snowman-back.jpg'
     },
     {
       id: 21,
       title: 'Happy Xmas (War Is Over)',
       artist: 'John Lennon',
-      frontImage: 'assets/img/21-happy-xmas-front.jpg',
-      backImage: 'assets/img/21-happy-xmas-back.jpg'
+      frontImage: 'assets/img/front/21-happy-xmas-front.jpg',
+      backImage: 'assets/img/back/21-happy-xmas-back.jpg'
     },
     {
       id: 22,
       title: 'Blue Christmas',
       artist: 'Elvis Presley',
-      frontImage: 'assets/img/22-blue-christmas-front.jpg',
-      backImage: 'assets/img/22-blue-christmas-back.jpg'
+      frontImage: 'assets/img/front/22-blue-christmas-front.jpg',
+      backImage: 'assets/img/back/22-blue-christmas-back.jpg'
     },
     {
       id: 23,
       title: 'Blue Christmas',
       artist: 'Elvis Presley',
-      frontImage: 'assets/img/23-blue-christmas-front.jpg',
-      backImage: 'assets/img/23-blue-christmas-back.jpg'
+      frontImage: 'assets/img/front/23-blue-christmas-front.jpg',
+      backImage: 'assets/img/back/23-blue-christmas-back.jpg'
     },
     {
       id: 24,
       title: 'Frohes Fest',
       artist: 'Die Fantastischen Vier',
-      frontImage: 'assets/img/24-frohes-fest-front.jpg',
-      backImage: 'assets/img/24-frohes-fest-back.jpg'
+      frontImage: 'assets/img/front/24-frohes-fest-front.jpg',
+      backImage: 'assets/img/back/24-frohes-fest-back.jpg'
     }
   ].map((card) => ({
     ...card,
