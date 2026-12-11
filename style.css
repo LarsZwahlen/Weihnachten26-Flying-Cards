@@ -869,6 +869,33 @@ button,
 }
 
 @media (min-width: 769px) {
+  /* Basis-Layout für Vergrössern-Button oben rechts */
+  .card__expand-btn {
+    appearance: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: none;
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .card__expand-btn:focus-visible {
+    outline: 2px solid var(--color-dark-neutral);
+    outline-offset: 2px;
+  }
+}
+
+/* Desktop mit Maus / Trackpad (echtes Hover vorhanden) */
+@media (min-width: 769px) and (hover: hover) {
   .card__face::after {
     content: '';
     position: absolute;
@@ -878,7 +905,6 @@ button,
     background: radial-gradient(ellipse at center, transparent 48%, rgba(28, 24, 19, 0.34) 100%);
     opacity: 0;
     transition: opacity var(--transition-fast);
-    border-radius: var(--card-radius);
     pointer-events: none;
   }
 
@@ -890,28 +916,12 @@ button,
     opacity: 1;
   }
 
-  /* Vergrössern-Button oben rechts */
   .card__expand-btn {
-    appearance: none;
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 3;
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
-    border: none;
     background: transparent;
-    color: var(--color-white);
     box-shadow: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
     opacity: 0;
     transform: scale(0.92);
     transition: opacity var(--transition-fast), transform var(--transition-fast);
-    -webkit-tap-highlight-color: transparent;
   }
 
   .card-wrapper:hover .card__expand-btn,
@@ -936,10 +946,21 @@ button,
     background: transparent;
     transform: scale(1.06);
   }
+}
 
-  .card__expand-btn:focus-visible {
-    outline: 2px solid var(--color-dark-neutral);
-    outline-offset: 2px;
+/* Touch-Tablets wie iPad (kein Hover -> kein Doppel-Tap) */
+@media (min-width: 769px) and (hover: none) {
+  .card__expand-btn {
+    opacity: 1;
+    background: rgba(28, 24, 19, 0.42);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .card__expand-btn:active {
+    transform: scale(0.92);
+    background: rgba(28, 24, 19, 0.62);
   }
 }
 
@@ -1034,6 +1055,7 @@ button,
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: transform var(--transition-medium);
   z-index: 102;
 }
