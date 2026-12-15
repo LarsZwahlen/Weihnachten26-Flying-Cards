@@ -217,8 +217,11 @@
     boardMessage: document.getElementById('boardMessage'),
     gameStatus: document.getElementById('gameStatus'),
     lightbox: document.getElementById('imageLightbox'),
-    lightboxImage: document.getElementById('lightboxImage'),
-    lightboxFallback: document.getElementById('lightboxFallback'),
+    lightboxCard: document.getElementById('lightboxCard'),
+    lightboxFrontImage: document.getElementById('lightboxFrontImage'),
+    lightboxBackImage: document.getElementById('lightboxBackImage'),
+    lightboxFrontFallback: document.getElementById('lightboxFrontFallback'),
+    lightboxBackFallback: document.getElementById('lightboxBackFallback'),
     lightboxClose: document.getElementById('lightboxClose')
   };
 
@@ -242,6 +245,7 @@
   let lightboxCloseTimeoutId = null;
   let lightboxOpenFrameId = null;
   let lightboxTriggerElement = null;
+  let lightboxCardId = null;
   let boardMessageTimeoutId = null;
   let boardMessageHideTimeoutId = null;
 
@@ -874,7 +878,7 @@
    * @param {Object} cardData
    */
   function openLightbox(cardData, triggerElement) {
-    if (!dom.lightbox || !dom.lightboxImage || MOBILE_MEDIA_QUERY.matches) return;
+    if (!dom.lightbox || !dom.lightboxCard || MOBILE_MEDIA_QUERY.matches) return;
 
     if (lightboxCloseTimeoutId !== null) {
       window.clearTimeout(lightboxCloseTimeoutId);
@@ -885,27 +889,40 @@
     }
 
     lightboxTriggerElement = triggerElement;
-    const isRevealed = state.matchedCardIds.includes(cardData.id);
-    dom.lightboxImage.alt = isRevealed
-      ? `${cardData.title} – ${cardData.artist}`
-      : 'Weihnachtssujet Grossansicht';
-
-    const face = isRevealed ? 'back' : 'front';
-    const cardFallback = triggerElement.querySelector(`.card__image-fallback--${face}`);
-    if (cardFallback) {
-      dom.lightboxImage.removeAttribute('src');
-      dom.lightboxImage.hidden = true;
-      if (dom.lightboxFallback) {
-        dom.lightboxFallback.textContent = cardFallback.textContent;
-        dom.lightboxFallback.hidden = false;
-      }
+    lightboxCardId = cardData.id;
+    const isMatched = state.matchedCardIds.includes(cardData.id);
+    dom.lightboxCard.classList.toggle('is-flipped', isMatched);
+    dom.lightboxCard.classList.toggle('is-flippable', isMatched);
+    dom.lightboxCard.tabIndex = isMatched ? 0 : -1;
+    dom.lightboxCard.setAttribute('role', isMatched ? 'button' : 'img');
+    dom.lightboxCard.setAttribute('aria-label', isMatched
+      ? `${cardData.title} – ${cardData.artist}. Karte umdrehen, um das Sujet zu sehen.`
+      : 'Weihnachtssujet Grossansicht');
+    if (isMatched) {
+      dom.lightboxCard.setAttribute('aria-pressed', 'true');
     } else {
-      dom.lightboxImage.hidden = false;
-      if (dom.lightboxFallback) {
-        dom.lightboxFallback.hidden = true;
-      }
-      dom.lightboxImage.src = isRevealed ? cardData.backImage : cardData.frontImage;
+      dom.lightboxCard.removeAttribute('aria-pressed');
     }
+
+    const setLightboxFace = (image, fallback, src, alt) => {
+      image.alt = alt;
+      image.src = src;
+      image.hidden = false;
+      fallback.hidden = true;
+      fallback.textContent = alt;
+    };
+    setLightboxFace(
+      dom.lightboxFrontImage,
+      dom.lightboxFrontFallback,
+      cardData.frontImage,
+      isMatched ? `Weihnachtssujet zu ${cardData.title} – ${cardData.artist}` : 'Weihnachtssujet Grossansicht'
+    );
+    setLightboxFace(
+      dom.lightboxBackImage,
+      dom.lightboxBackFallback,
+      cardData.backImage,
+      `${cardData.title} – ${cardData.artist}`
+    );
 
     dom.lightbox.hidden = false;
     lightboxOpenFrameId = window.requestAnimationFrame(() => {
@@ -933,18 +950,23 @@
 
     lightboxCloseTimeoutId = window.setTimeout(() => {
       dom.lightbox.hidden = true;
-      if (dom.lightboxImage) {
-        dom.lightboxImage.removeAttribute('src');
-        dom.lightboxImage.hidden = false;
-      }
-      if (dom.lightboxFallback) {
-        dom.lightboxFallback.hidden = true;
-      }
+      [dom.lightboxFrontImage, dom.lightboxBackImage].forEach((image) => {
+        image.removeAttribute('src');
+        image.hidden = false;
+      });
+      [dom.lightboxFrontFallback, dom.lightboxBackFallback].forEach((fallback) => {
+        fallback.hidden = true;
+      });
+      dom.lightboxCard.classList.remove('is-flipped', 'is-flippable');
+      dom.lightboxCard.removeAttribute('role');
+      dom.lightboxCard.removeAttribute('aria-pressed');
+      dom.lightboxCard.tabIndex = -1;
       lightboxCloseTimeoutId = null;
       if (lightboxTriggerElement && lightboxTriggerElement.isConnected) {
         lightboxTriggerElement.focus();
       }
       lightboxTriggerElement = null;
+      lightboxCardId = null;
     }, 240);
   }
 
@@ -988,12 +1010,40 @@
       });
     }
 
-    if (dom.lightboxImage && dom.lightboxFallback) {
-      dom.lightboxImage.addEventListener('error', () => {
-        if (dom.lightbox.hidden) return;
-        dom.lightboxImage.hidden = true;
-        dom.lightboxFallback.textContent = dom.lightboxImage.alt || 'Bild nicht verfügbar';
-        dom.lightboxFallback.hidden = false;
+    [
+      [dom.lightboxFrontImage, dom.lightboxFrontFallback],
+      [dom.lightboxBackImage, dom.lightboxBackFallback]
+    ].forEach(([image, fallback]) => {
+      image.addEventListener('error', () => {
+        image.hidden = true;
+        fallback.textContent = image.alt || 'Bild nicht verfügbar';
+        fallback.hidden = false;
+      });
+    });
+
+    if (dom.lightboxCard) {
+      const flipLightboxCard = () => {
+        if (
+          dom.lightbox.hidden ||
+          lightboxCardId === null ||
+          !state.matchedCardIds.includes(lightboxCardId)
+        ) {
+          return;
+        }
+
+        const isShowingFront = dom.lightboxCard.classList.toggle('is-flipped') === false;
+        dom.lightboxCard.setAttribute('aria-pressed', String(!isShowingFront));
+        dom.lightboxCard.setAttribute(
+          'aria-label',
+          `${isShowingFront ? 'Sujet' : 'Songtitel'} angezeigt. Karte umdrehen, um die ${isShowingFront ? 'Songtitel' : 'Sujet'}-Seite zu sehen.`
+        );
+      };
+      dom.lightboxCard.addEventListener('click', flipLightboxCard);
+      dom.lightboxCard.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          flipLightboxCard();
+        }
       });
     }
 
@@ -1001,6 +1051,15 @@
       if (event.key === 'Escape') {
         closeLightbox();
       } else if (event.key === 'Tab' && dom.lightbox && !dom.lightbox.hidden && dom.lightboxClose) {
+        const canFlipCard = dom.lightboxCard.classList.contains('is-flippable');
+        const cardHasFocus = document.activeElement === dom.lightboxCard;
+
+        if (!event.shiftKey && !cardHasFocus && canFlipCard) {
+          event.preventDefault();
+          dom.lightboxCard.focus();
+          return;
+        }
+
         event.preventDefault();
         dom.lightboxClose.focus();
       }

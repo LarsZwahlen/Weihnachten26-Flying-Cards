@@ -983,15 +983,13 @@ button,
 
 .lightbox__content {
   position: relative;
-  max-width: min(82vw, 660px);
+  width: min(82vw, 660px, 82vh);
   max-height: 82vh;
+  aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: calc(var(--card-radius) * 1.4);
-  overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-  background-color: var(--color-card-covered);
   -webkit-transform: translateZ(0) scale(0.95);
   transform: translateZ(0) scale(0.95);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -1002,13 +1000,49 @@ button,
   transform: translateZ(0) scale(1);
 }
 
+.lightbox__card,
+.lightbox__inner,
+.lightbox__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lightbox__card {
+  perspective: 1000px;
+  border-radius: calc(var(--card-radius) * 1.4);
+}
+
+.lightbox__card.is-flippable {
+  cursor: pointer;
+}
+
+.lightbox__inner {
+  transform-style: preserve-3d;
+  transition: transform 500ms ease-in-out;
+}
+
+.lightbox__card.is-flipped .lightbox__inner {
+  transform: rotateY(180deg);
+}
+
+.lightbox__face {
+  overflow: hidden;
+  border-radius: calc(var(--card-radius) * 1.4);
+  backface-visibility: hidden;
+  background-color: var(--color-card-covered);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox__face--back {
+  transform: rotateY(180deg);
+}
+
 .lightbox__image {
   display: block;
-  max-width: 100%;
-  max-height: 82vh;
-  width: auto;
-  height: auto;
-  aspect-ratio: 1 / 1;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 0;
   pointer-events: none;
@@ -1022,17 +1056,15 @@ button,
 }
 
 .lightbox__fallback {
-  width: min(82vw, 660px);
-  min-height: min(60vh, 420px);
+  position: absolute;
+  inset: 0;
   padding: 32px;
-  border-radius: calc(var(--card-radius) * 1.4);
   background-color: var(--color-card-covered);
   color: var(--color-dark-neutral);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
 /* X-Button oben rechts */
